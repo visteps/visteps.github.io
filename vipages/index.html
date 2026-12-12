@@ -235,7 +235,7 @@
     <a class="vs-brand" href=".././"><svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect class="vs-mark-ink" x="2" y="28" width="12" height="14" rx="2"/><rect class="vs-mark-ink" x="16" y="17" width="12" height="25" rx="2"/><rect class="vs-mark-acc" x="30" y="4" width="12" height="38" rx="2"/></svg><span>ViSteps</span><span class="vs-sub">ViPages</span></a>
     <nav class="vs-nav" aria-label="Hauptnavigation">
       <a href="../vipages/" aria-current="page">ViPages</a>
-      <a href=".././#werkzeuge">Werkzeuge</a>
+      <a href=".././#tools">Tools</a>
       <a href=".././#ueber">Über ViSteps</a>
     </nav>
   </div>
@@ -329,16 +329,20 @@
           <input type="color" id="pAc" data-key="ac" aria-label="Farbe frei wählen: kräftige Linien und Rand">
         </div>
       </div>
+      <p class="hint" id="hexHint">Farbcode mit 6 Zeichen eingeben, z. B. #FFE600, und mit der Eingabetaste bestätigen.</p>
+      <p class="err" id="hexErr" role="alert"></p>
+      <details>
+        <summary>Stiftfarbe ausprobieren</summary>
+        <p class="hint">Nur für die Vorschau, die Stiftfarbe kommt nicht ins PDF. So siehst du vorher, ob sich deine Schrift gut von Linien und Hintergrund abhebt.</p>
       <div class="colorrow">
-        <label for="cPen">Stiftfarbe (nur Vorschau)</label>
+        <label for="cPen">Stiftfarbe</label>
         <select id="cPen" data-key="pen"></select>
         <div class="colorfine">
           <input type="text" id="hPen" data-key="pen" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Farbcode Stiftfarbe" aria-describedby="hexHint">
           <input type="color" id="pPen" data-key="pen" aria-label="Farbe frei wählen: Stiftfarbe">
         </div>
       </div>
-      <p class="hint" id="hexHint">Farbcode mit 6 Zeichen eingeben, z. B. #FFE600, und mit der Eingabetaste bestätigen.</p>
-      <p class="err" id="hexErr" role="alert"></p>
+      </details>
     </fieldset>
 
     <fieldset>
@@ -501,8 +505,9 @@
 <footer class="vs-foot" id="ueber">
   <div class="vs-wrap">
     <div style="flex:1 1 24rem;min-width:0">
-      <p class="t">ViSteps – Werkzeuge und Fortbildung rund ums Sehen</p>
-      <p class="vs-muted">ViPages ist ein Werkzeug von ViSteps. Von Barbara Remer. Inhalte unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a>, Programmcode unter <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>. <a href="https://github.com/visteps/visteps.github.io">Quellcode auf GitHub</a>. Version 0.9 (Testphase).</p>
+      <p class="t">ViSteps – Tools und Mini-Tutorials für Schüler*innen und Lehrkräfte in der Inklusion</p>
+      <p style="margin:.6rem 0"><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license"><img src="../assets/cc-by-sa.svg" alt="Creative-Commons-Lizenz CC BY-SA 4.0" width="88" height="31" style="display:block"></a></p>
+      <p class="vs-muted">ViPages ist ein Tool von ViSteps. Von Barbara Remer. Inhalte unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a>, Programmcode unter <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>. <a href="https://github.com/visteps/visteps.github.io">Quellcode auf GitHub</a>. Version 0.9 (Testphase).</p>
     </div>
     <nav aria-label="Rechtliches und Kontakt">
       <a href="../impressum.html">Impressum</a>
@@ -686,6 +691,25 @@
   const PASSES = ['fine','fg','ac'];
 
   // ---------- Vorschau ----------
+  // Probeschrift wie auf echtem Papier: liniert auf der Linie, bei Kästchen und Punkten ein Zeichen pro Feld
+  function penSvg(g){
+    const fam='Atkinson Hyperlegible Next, Atkinson Hyperlegible, sans-serif', P=g.P;
+    const uniq = a => [...new Set(a.map(v=>Math.round(v*1000)/1000))].sort((p,q)=>p-q);
+    const hor = uniq(g.lines.filter(l=>l.y1===l.y2 && l.kind!=='fine').map(l=>l.y1));
+    const ver = uniq(g.lines.filter(l=>l.x1===l.x2 && l.kind!=='fine').map(l=>l.x1));
+    if(P.id==='lined'){
+      const ys = hor.filter(y=>y>g.area.y+0.01); if(!ys.length) return '';
+      const y = ys[Math.min(1, ys.length-1)] - S.width/2;
+      return `<text x="${g.area.x+4}" y="${y}" font-family="${fam}" font-size="${g.step*0.62}" fill="${S.pen}" font-weight="700">Probe 3 + 4 = 7</text>`;
+    }
+    const cell = P.id==='mm' ? 5 : g.step;
+    const xs = g.dots.length ? uniq(g.dots.map(d=>d.x)) : ver;
+    const ys = g.dots.length ? uniq(g.dots.map(d=>d.y)) : hor;
+    const x0 = xs.find(x=>x>=g.area.x-0.01), y0 = ys.find(y=>y>=g.area.y-0.01);
+    if(x0==null || y0==null) return '';
+    return ['3','+','4','=','7'].map((c,i)=>
+      `<text x="${x0+(i+1)*cell+cell/2}" y="${y0+cell*1.84}" text-anchor="middle" font-family="${fam}" font-size="${cell*0.92}" fill="${S.pen}" font-weight="700">${c}</text>`).join('');
+  }
   function svg(g, viewBox, pxW, withPen){
     let s=`<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="${viewBox.join(' ')}" width="${pxW}" height="${Math.round(pxW*viewBox[3]/viewBox[2])}">`;
     s+=`<rect x="0" y="0" width="${g.W}" height="${g.H}" fill="${S.bg}"/>`;
@@ -699,10 +723,7 @@
       for(const p of g.dots) if(p.kind===pass) s+=`<circle cx="${p.x}" cy="${p.y}" r="${st.r}" fill="${st.c}"/>`;
     }
     if(S.frame && !S.bleed) s+=`<rect x="${g.frame.x}" y="${g.frame.y}" width="${g.frame.w}" height="${g.frame.h}" fill="none" stroke="${S.ac}" stroke-width="${g.frameW}"/>`;
-    if(withPen){
-      const p=g.P.pen(g);
-      s+=`<text x="${g.area.x + 4}" y="${p.y}" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, sans-serif" font-size="${p.size}" fill="${S.pen}" font-weight="700">Probe 3 + 4 = 7</text>`;
-    }
+    if(withPen) s+=penSvg(g);
     return s+'</svg>';
   }
 
