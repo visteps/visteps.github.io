@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ViPages – Papiervorlagen für Goodnotes · ViSteps</title>
+<meta name="description" content="ViPages: Papiervorlagen für Goodnotes in Farbe, Kontrast und Strichstärke anpassen – für Schüler*innen mit Sehbeeinträchtigung. Kostenlos, ohne Anmeldung, frei lizenziert (CC BY-SA 4.0).">
+<meta name="author" content="Barbara Remer">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<link rel="stylesheet" href="../assets/visteps.css">
+<script src="../assets/visteps.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "LearningResource",
+  "WebApplication"
+ ],
+ "name": "ViPages – Papiervorlagen für Goodnotes",
+ "description": "Werkzeug im Browser: Papiervorlagen (kariert, liniert, gepunktet, Millimeterpapier) für sehbeeinträchtigte Schüler*innen in Farbe, Kontrast und Strichstärke anpassen und als PDF für Goodnotes speichern.",
+ "url": "https://visteps.github.io/vipages/",
+ "inLanguage": "de",
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "author": {
+  "@type": "Person",
+  "name": "Barbara Remer"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "ViSteps",
+  "url": "https://visteps.github.io/"
+ },
+ "keywords": [
+  "Förderschwerpunkt Sehen",
+  "Sehbeeinträchtigung",
+  "Low Vision",
+  "Inklusion",
+  "iPad",
+  "Goodnotes",
+  "Papiervorlage",
+  "Lineatur",
+  "OER"
+ ],
+ "learningResourceType": "Werkzeug",
+ "audience": [
+  {
+   "@type": "EducationalAudience",
+   "educationalRole": "teacher"
+  },
+  {
+   "@type": "EducationalAudience",
+   "educationalRole": "student"
+  }
+ ],
+ "accessibilityFeature": [
+  "highContrastDisplay",
+  "largePrint",
+  "displayTransformability",
+  "readingOrder",
+  "structuralNavigation"
+ ],
+ "accessMode": [
+  "textual",
+  "visual"
+ ],
+ "accessibilityControl": [
+  "fullKeyboardControl",
+  "fullTouchControl",
+  "fullVoiceControl"
+ ],
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Browser (iPadOS, Windows, macOS)",
+ "version": "0.9"
+}
+</script>
+<style>
+  /* Layout: Einstellungen links, Vorschau rechts (mitlaufend nur auf großen Bildschirmen); bei großer Schrift einspaltig. */
+  :root{
+    --bg:#F7F5F0; --panel:#ffffff; --ink:#0E1F3D; --muted:#44506A; --line:#C9CFDB; --ctl-line:#6B7488;
+    --accent:#14315E; --accent-ink:#ffffff; --focus:#C25E00; --stage:#DDE1E9; --page-border:transparent; --shadow:rgba(0,0,0,.22);
+    --hi-bg:#d6f5dd; --hi-ink:#0b5a1d; --mid-bg:#fff0c2; --mid-ink:#5a3f00; --lo-bg:#ffd9d6; --lo-ink:#8a1208;
+    --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]):not([data-ui="light"]):not([data-ui="contrast"]){
+      --bg:#0B1830; --panel:#13254A; --ink:#F2F4F8; --muted:#BCC7DC; --line:#2E4573; --ctl-line:#8B9AB8;
+      --accent:#9DB8F5; --accent-ink:#0B1830; --focus:#FFB347; --stage:#1A2E55; --page-border:transparent; --shadow:rgba(0,0,0,.6);
+      --hi-bg:#123d1d; --hi-ink:#bff3cb; --mid-bg:#3d3000; --mid-ink:#ffe7a0; --lo-bg:#4a1410; --lo-ink:#ffc9c4;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]:not([data-ui="light"]):not([data-ui="contrast"]), :root[data-ui="dark"]{
+    --bg:#0B1830; --panel:#13254A; --ink:#F2F4F8; --muted:#BCC7DC; --line:#2E4573; --ctl-line:#8B9AB8;
+    --accent:#9DB8F5; --accent-ink:#0B1830; --focus:#FFB347; --stage:#1A2E55; --page-border:transparent; --shadow:rgba(0,0,0,.6);
+    --hi-bg:#123d1d; --hi-ink:#bff3cb; --mid-bg:#3d3000; --mid-ink:#ffe7a0; --lo-bg:#4a1410; --lo-ink:#ffc9c4;
+    color-scheme:dark;
+  }
+  :root[data-ui="light"]{
+    --bg:#F7F5F0; --panel:#ffffff; --ink:#0E1F3D; --muted:#44506A; --line:#C9CFDB; --ctl-line:#6B7488;
+    --accent:#14315E; --accent-ink:#ffffff; --focus:#C25E00; --stage:#DDE1E9; --page-border:transparent; --shadow:rgba(0,0,0,.22);
+    --hi-bg:#d6f5dd; --hi-ink:#0b5a1d; --mid-bg:#fff0c2; --mid-ink:#5a3f00; --lo-bg:#ffd9d6; --lo-ink:#8a1208;
+    color-scheme:light;
+  }
+  :root[data-ui="contrast"]{
+    --bg:#000000; --panel:#000000; --ink:#FFE600; --muted:#FFE600; --line:#ffffff; --ctl-line:#ffffff;
+    --accent:#ffe600; --accent-ink:#000000; --focus:#00e5ff; --stage:#000000; --page-border:#ffffff; --shadow:transparent;
+    --hi-bg:#000000; --hi-ink:#7cff6b; --mid-bg:#000000; --mid-ink:#ffe600; --lo-bg:#000000; --lo-ink:#ff8a80;
+    color-scheme:dark;
+  }
+  html{font-size:100%}
+  :root[data-size="l"]{font-size:118.75%}
+  :root[data-size="xl"]{font-size:143.75%}
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.45}
+  .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+  @media (min-width:900px){.wrap{padding-left:max(28px, env(safe-area-inset-left, 0px));padding-right:max(28px, env(safe-area-inset-right, 0px))}}
+
+  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.6rem 1rem;border-radius:0 0 10px 0;font-weight:700;z-index:20}
+  .skip:focus{left:0}
+
+  .old-header{padding-block:1.3rem .4rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-end;justify-content:space-between}
+  .old-header .intro{min-width:0;flex:1 1 22rem}
+  .old-header h1{margin:0;font-size:1.6rem;letter-spacing:-.01em;text-wrap:balance}
+  .old-header p{margin:.25rem 0 0;color:var(--muted);max-width:60ch}
+  .uibar{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
+  .uibar .grp{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .uibar .lbl{font-size:.9rem;color:var(--muted);font-weight:700}
+  .uibar .seg button{min-height:40px;padding:.4rem .7rem;font-size:.92rem}
+
+  main{display:grid;grid-template-columns:minmax(19rem,25rem) minmax(0,1fr);gap:1.4rem;padding-block:.8rem 2rem;align-items:start}
+  @media (max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+  :root[data-size="xl"] main{grid-template-columns:minmax(0,1fr)}
+  :root[data-size="l"] main{grid-template-columns:minmax(19rem,28rem) minmax(0,1fr)}
+  @media (max-width:1100px){:root[data-size="l"] main{grid-template-columns:minmax(0,1fr)}}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.1rem .4rem;min-width:0}
+  :root[data-ui="contrast"] .panel{border:2px solid var(--line)}
+  fieldset{border:0;padding:0;margin:0 0 1.3rem;min-width:0}
+  legend{padding:0;margin-bottom:.5rem}
+  legend h2,.h2{font-size:1.08rem;margin:0;font-weight:700}
+  .seg{display:flex;flex-wrap:wrap;gap:.4rem}
+  .seg button,.preset,.btn{appearance:none;border:2px solid var(--ctl-line);background:var(--panel);color:var(--ink);
+    border-radius:10px;padding:.6rem .75rem;font:inherit;cursor:pointer;min-height:44px}
+  .seg button[aria-checked="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700}
+  .seg button[aria-checked="true"]::before,.preset[aria-checked="true"] .pname::before{content:"✓ ";font-weight:700}
+  button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+  @media (max-width:380px){.presets{grid-template-columns:minmax(0,1fr)}}
+  .preset{display:flex;align-items:center;gap:.6rem;text-align:left;font-size:.94rem;padding:.5rem .6rem}
+  .preset[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);font-weight:700}
+  .swatch{flex:0 0 34px;height:34px;border-radius:6px;border:1px solid var(--ctl-line);position:relative;overflow:hidden}
+  .swatch i{position:absolute;left:0;right:0;height:3px}
+
+  .row{display:flex;align-items:center;gap:.6rem;margin:.5rem 0 .2rem}
+  .row label{flex:1}
+  .row output{min-width:4.5rem;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .stepper{display:flex;align-items:center;gap:.5rem}
+  .stepper input[type=range]{flex:1;min-width:0}
+  .step{appearance:none;flex:0 0 auto;width:48px;height:48px;border-radius:10px;border:2px solid var(--ctl-line);
+    background:var(--panel);color:var(--ink);font:inherit;font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer}
+  .step:active{background:var(--accent);color:var(--accent-ink)}
+  input[type=range]{width:100%;accent-color:var(--accent);height:32px}
+  select,input[type=text]{font:inherit;color:var(--ink);background:var(--panel);padding:.5rem .6rem;border-radius:8px;border:2px solid var(--ctl-line);min-height:44px;width:100%}
+  input[type=text][aria-invalid="true"]{border-color:var(--lo-ink)}
+  input[type=color]{flex:0 0 52px;width:52px;height:44px;border:2px solid var(--ctl-line);border-radius:8px;padding:2px;background:var(--panel);cursor:pointer}
+  .colorrow{display:grid;gap:.35rem;margin-bottom:.9rem}
+  .colorrow > label{font-weight:700}
+  .colorfine{display:flex;gap:.5rem;align-items:center}
+  .colorfine input[type=text]{font-family:var(--mono);text-transform:uppercase;flex:1;min-width:0}
+  .check{display:flex;gap:.6rem;align-items:center;margin:.6rem 0;min-height:44px}
+  .check input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--accent)}
+  .hint{color:var(--muted);font-size:.9rem;margin:.3rem 0 0}
+  .err{color:var(--lo-ink);font-size:.9rem;margin:.2rem 0 0;font-weight:700}
+  .hidden{display:none!important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  .stage{min-width:0}
+  @media (min-width:861px) and (min-height:700px){ :root:not([data-size="xl"]) .stage{position:sticky;top:max(12px, env(safe-area-inset-top, 0px))} }
+  .previewwrap{background:var(--stage);border-radius:14px;padding:1.3rem;display:flex;gap:1.3rem;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+  :root[data-ui="contrast"] .previewwrap{border:2px solid var(--line)}
+  .page{box-shadow:0 2px 14px var(--shadow);outline:2px solid var(--page-border);background:#fff;line-height:0;max-width:100%}
+  .page svg{display:block;max-width:100%;height:auto}
+  .detail{display:flex;flex-direction:column;gap:.4rem;align-items:center;max-width:100%}
+  .detail span{font-size:.88rem;color:var(--ink)}
+  .detail .page{border-radius:6px;overflow:hidden}
+  .desc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin:.9rem 0 0;max-width:70ch}
+  .desc b{display:block;margin-bottom:.15rem}
+  .meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem;margin-top:.9rem}
+  .meter{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem}
+  .meter b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+  .meter small{display:block;color:var(--muted);font-size:.88rem}
+  .tag{display:inline-block;padding:.05rem .5rem;border-radius:99px;font-size:.82rem;font-weight:700;margin-left:.4rem;vertical-align:.15rem;border:2px solid transparent}
+  :root[data-ui="contrast"] .tag{border-color:currentColor}
+  .t-hi{background:var(--hi-bg);color:var(--hi-ink)}.t-mid{background:var(--mid-bg);color:var(--mid-ink)}.t-lo{background:var(--lo-bg);color:var(--lo-ink)}
+  .actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.9rem}
+  .primary{appearance:none;border:2px solid var(--vs-coral);background:var(--vs-coral);color:var(--vs-on-coral);font:inherit;font-weight:700;
+    padding:.8rem 1.4rem;border-radius:12px;cursor:pointer;min-height:52px;font-size:1.05rem}
+  .primary:disabled{opacity:.5;cursor:not-allowed}
+  .status{color:var(--muted);font-size:.92rem}
+  .fname{font-family:var(--mono);font-size:.82rem;color:var(--muted);word-break:break-all}
+  .speech{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-top:.9rem}
+  .speech .actions{margin-top:.5rem}
+  .speech .rate{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .speech .rate select{width:auto}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;margin-top:.9rem}
+  summary{cursor:pointer;font-weight:700;min-height:32px}
+  details li{margin:.3rem 0}
+  details p,details ol,details ul{max-width:68ch}
+  @media (forced-colors: active){
+    .seg button[aria-checked="true"],.preset[aria-checked="true"]{border:4px solid Highlight}
+    .tag{border:1px solid CanvasText}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+  /* ViSteps-Kopf in ViPages */
+  .vs-head .uibar{padding-bottom:.8rem}
+  .pagehead{padding-block:1.3rem .2rem}
+  .pagehead h1{margin:0;font-size:1.6rem;letter-spacing:-.01em;text-wrap:balance}
+  .pagehead p{margin:.25rem 0 0;color:var(--muted);max-width:60ch}
+  .ghost{appearance:none;border:2px solid var(--ctl-line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;
+    padding:.7rem 1.1rem;border-radius:12px;cursor:pointer;min-height:52px}
+  .vs-foot{color:var(--ink)}
+  .vs-foot .vs-muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="vs-skip" href="#vorschau">Zur Vorschau springen</a>
+<header class="vs-head">
+  <div class="vs-wrap">
+    <a class="vs-brand" href=".././"><svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect class="vs-mark-ink" x="2" y="28" width="12" height="14" rx="2"/><rect class="vs-mark-ink" x="16" y="17" width="12" height="25" rx="2"/><rect class="vs-mark-acc" x="30" y="4" width="12" height="38" rx="2"/></svg><span>ViSteps</span><span class="vs-sub">ViPages</span></a>
+    <nav class="vs-nav" aria-label="Hauptnavigation">
+      <a href="../vipages/" aria-current="page">ViPages</a>
+      <a href=".././#werkzeuge">Werkzeuge</a>
+      <a href=".././#ueber">Über ViSteps</a>
+    </nav>
+  </div>
+  <div class="vs-wrap uibar" role="group" aria-label="Darstellung dieser Seite">
+    <div class="grp"><span class="lbl" id="uiThemeLbl">Ansicht</span>
+      <div class="grp seg" id="uiTheme" role="radiogroup" aria-labelledby="uiThemeLbl">
+        <button type="button" role="radio" data-v="auto">Automatisch</button>
+        <button type="button" role="radio" data-v="light">Hell</button>
+        <button type="button" role="radio" data-v="dark">Dunkel</button>
+        <button type="button" role="radio" data-v="contrast">Gelb auf Schwarz</button>
+      </div></div>
+    <div class="grp"><span class="lbl" id="uiSizeLbl">Schrift</span>
+      <div class="grp seg" id="uiSize" role="radiogroup" aria-labelledby="uiSizeLbl">
+        <button type="button" role="radio" data-v="m">Normal</button>
+        <button type="button" role="radio" data-v="l">Groß</button>
+        <button type="button" role="radio" data-v="xl">Sehr groß</button>
+      </div></div>
+  </div>
+</header>
+
+
+<div class="wrap pagehead">
+  <h1>ViPages – Papiervorlagen für Goodnotes</h1>
+  <p>Lineatur, Farben, Kontrast und Strichstärke für sehbeeinträchtigte Schüler*innen einstellen und als PDF speichern.</p>
+</div>
+
+<main class="wrap" id="inhalt">
+  <section class="panel" aria-labelledby="hEinst">
+    <h2 class="sr" id="hEinst">Einstellungen</h2>
+
+    <fieldset>
+      <legend><h2 id="hLin">Papiersorte</h2></legend>
+      <div class="seg" id="type" role="radiogroup" aria-labelledby="hLin"></div>
+      <p class="hint" id="paperHint"></p>
+      <div id="spacingBox">
+        <div class="row"><label for="spacing">Zeilenabstand</label><output id="spacingOut" for="spacing"></output></div>
+        <div class="stepper">
+          <button type="button" class="step" data-for="spacing" data-dir="-1" aria-label="Zeilenabstand kleiner">−</button>
+          <input id="spacing" type="range" min="8" max="25" step="0.5" aria-describedby="spacingHint">
+          <button type="button" class="step" data-for="spacing" data-dir="1" aria-label="Zeilenabstand größer">+</button>
+        </div>
+        <p class="hint" id="spacingHint">Zum Vergleich: übliches Schreibheft (Lineatur 27) ≈ 9 mm.</p>
+      </div>
+      <div id="dotStepBox">
+        <div class="row"><label for="dotStep">Punktabstand</label><output id="dotStepOut" for="dotStep"></output></div>
+        <div class="stepper">
+          <button type="button" class="step" data-for="dotStep" data-dir="-1" aria-label="Punktabstand kleiner">−</button>
+          <input id="dotStep" type="range" min="3" max="15" step="0.5">
+          <button type="button" class="step" data-for="dotStep" data-dir="1" aria-label="Punktabstand größer">+</button>
+        </div>
+      </div>
+      <div id="dotSizeBox">
+        <div class="row"><label for="dotSize">Punktgröße</label><output id="dotSizeOut" for="dotSize"></output></div>
+        <div class="stepper">
+          <button type="button" class="step" data-for="dotSize" data-dir="-1" aria-label="Punkte kleiner">−</button>
+          <input id="dotSize" type="range" min="0.2" max="3" step="0.05">
+          <button type="button" class="step" data-for="dotSize" data-dir="1" aria-label="Punkte größer">+</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><h2 id="hSchema">Farbschema</h2></legend>
+      <div class="presets" id="presets" role="radiogroup" aria-labelledby="hSchema" aria-describedby="presetHint"></div>
+      <p class="hint" id="presetHint"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><h2>Eigene Farben</h2></legend>
+      <div class="colorrow">
+        <label for="cBg">Hintergrund</label>
+        <select id="cBg" data-key="bg"></select>
+        <div class="colorfine">
+          <input type="text" id="hBg" data-key="bg" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Farbcode Hintergrund" aria-describedby="hexHint">
+          <input type="color" id="pBg" data-key="bg" aria-label="Farbe frei wählen: Hintergrund">
+        </div>
+      </div>
+      <div class="colorrow">
+        <label for="cFg">Linien</label>
+        <select id="cFg" data-key="fg"></select>
+        <div class="colorfine">
+          <input type="text" id="hFg" data-key="fg" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Farbcode Linien" aria-describedby="hexHint">
+          <input type="color" id="pFg" data-key="fg" aria-label="Farbe frei wählen: Linien">
+        </div>
+      </div>
+      <div class="colorrow">
+        <label for="cAc">Kräftige Linien und Rand</label>
+        <select id="cAc" data-key="ac"></select>
+        <div class="colorfine">
+          <input type="text" id="hAc" data-key="ac" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Farbcode kräftige Linien und Rand" aria-describedby="hexHint">
+          <input type="color" id="pAc" data-key="ac" aria-label="Farbe frei wählen: kräftige Linien und Rand">
+        </div>
+      </div>
+      <div class="colorrow">
+        <label for="cPen">Stiftfarbe (nur Vorschau)</label>
+        <select id="cPen" data-key="pen"></select>
+        <div class="colorfine">
+          <input type="text" id="hPen" data-key="pen" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Farbcode Stiftfarbe" aria-describedby="hexHint">
+          <input type="color" id="pPen" data-key="pen" aria-label="Farbe frei wählen: Stiftfarbe">
+        </div>
+      </div>
+      <p class="hint" id="hexHint">Farbcode mit 6 Zeichen eingeben, z. B. #FFE600, und mit der Eingabetaste bestätigen.</p>
+      <p class="err" id="hexErr" role="alert"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><h2>Strichstärke</h2></legend>
+      <div class="row"><label for="width" id="widthLbl">Linien</label><output id="widthOut" for="width"></output></div>
+      <div class="stepper">
+        <button type="button" class="step" data-for="width" data-dir="-1" aria-label="Linien dünner">−</button>
+        <input id="width" type="range" min="0.1" max="2" step="0.05">
+        <button type="button" class="step" data-for="width" data-dir="1" aria-label="Linien dicker">+</button>
+      </div>
+      <p class="hint" id="widthHint"></p>
+      <div id="accentBox">
+        <div class="row"><label for="accentEvery" id="accentLbl">Jede n-te Linie kräftiger</label></div>
+        <select id="accentEvery" aria-describedby="accentHint">
+          <option value="0">aus</option>
+          <option value="2">jede 2. Linie</option>
+          <option value="4">jede 4. Linie</option>
+          <option value="5">jede 5. Linie</option>
+          <option value="10">jede 10. Linie</option>
+        </select>
+        <p class="hint" id="accentHint"></p>
+      </div>
+      <div id="accentWidthBox">
+        <div class="row"><label for="accentWidth">Kräftige Linien</label><output id="accentWidthOut" for="accentWidth"></output></div>
+        <div class="stepper">
+          <button type="button" class="step" data-for="accentWidth" data-dir="-1" aria-label="Kräftige Linien dünner">−</button>
+          <input id="accentWidth" type="range" min="0.2" max="3" step="0.05">
+          <button type="button" class="step" data-for="accentWidth" data-dir="1" aria-label="Kräftige Linien dicker">+</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><h2>Seite</h2></legend>
+      <label for="format" style="display:block;margin-bottom:.3rem">Format</label>
+      <select id="format" aria-describedby="formatHint">
+        <optgroup label="Schul-iPads">
+          <option value="ipad11sp">iPad 11″ / iPad 10. Gen. / iPad Air 11″ – hochkant</option>
+          <option value="ipad11sl">iPad 11″ / iPad 10. Gen. / iPad Air 11″ – quer</option>
+          <option value="ipad102p">iPad 10,2″ (7.–9. Gen.) – hochkant</option>
+          <option value="ipad102l">iPad 10,2″ (7.–9. Gen.) – quer</option>
+        </optgroup>
+        <optgroup label="iPad Pro">
+          <option value="ipad13p">iPad Pro 13″ – hochkant</option>
+          <option value="ipad13l">iPad Pro 13″ – quer</option>
+          <option value="ipad11p">iPad Pro 11″ – hochkant</option>
+          <option value="ipad11l">iPad Pro 11″ – quer</option>
+        </optgroup>
+        <optgroup label="Papier">
+          <option value="a4p">DIN A4 – hochkant</option>
+          <option value="a4l">DIN A4 – quer</option>
+        </optgroup>
+      </select>
+      <p class="hint" id="formatHint">Bei den iPad-Formaten entspricht 1 mm auf der Vorlage etwa 1 mm auf dem Display, wenn die Seite bildschirmfüllend angezeigt wird. Welches iPad es ist, steht unter Einstellungen → Allgemein → Info → Modellname.</p>
+      <label class="check"><input type="checkbox" id="bleed" aria-describedby="bleedHint"> Randlos – Papier bis an die Seitenkante</label>
+      <p class="hint" id="bleedHint">Ohne Kopfbereich, Seitenränder und Rahmen. Ein Korrekturrand bleibt möglich.</p>
+      <div id="pageMarginsBox">
+      <div class="row"><label for="mTop">Freier Kopfbereich</label><output id="mTopOut" for="mTop"></output></div>
+      <div class="stepper">
+        <button type="button" class="step" data-for="mTop" data-dir="-1" aria-label="Kopfbereich kleiner">−</button>
+        <input id="mTop" type="range" min="0" max="50" step="1">
+        <button type="button" class="step" data-for="mTop" data-dir="1" aria-label="Kopfbereich größer">+</button>
+      </div>
+      <div class="row"><label for="mSide">Seitenränder</label><output id="mSideOut" for="mSide"></output></div>
+      <div class="stepper">
+        <button type="button" class="step" data-for="mSide" data-dir="-1" aria-label="Seitenränder kleiner">−</button>
+        <input id="mSide" type="range" min="0" max="30" step="1">
+        <button type="button" class="step" data-for="mSide" data-dir="1" aria-label="Seitenränder größer">+</button>
+      </div>
+      <label class="check"><input type="checkbox" id="frame"> Rahmen um die Schreibfläche</label>
+      </div>
+      <div id="marginBox">
+        <label for="marginSide" style="display:block;margin:.6rem 0 .3rem">Korrekturrand</label>
+        <select id="marginSide">
+          <option value="none">kein Korrekturrand</option>
+          <option value="left">links</option>
+          <option value="right">rechts</option>
+        </select>
+        <div id="marginWBox">
+          <div class="row"><label for="marginW">Breite des Korrekturrands</label><output id="marginWOut" for="marginW"></output></div>
+          <div class="stepper">
+            <button type="button" class="step" data-for="marginW" data-dir="-1" aria-label="Korrekturrand schmaler">−</button>
+            <input id="marginW" type="range" min="10" max="40" step="1">
+            <button type="button" class="step" data-for="marginW" data-dir="1" aria-label="Korrekturrand breiter">+</button>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="stage" id="vorschau" aria-labelledby="hVorschau" tabindex="-1">
+    <h2 class="sr" id="hVorschau">Vorschau und Speichern</h2>
+    <div class="previewwrap">
+      <div class="page" id="pageFull" role="img" aria-label="Vorschau der ganzen Seite" aria-describedby="descText"></div>
+      <div class="detail">
+        <div class="page" id="pageDetail" role="img" aria-label="Vergrößerter Ausschnitt der Vorlage" aria-describedby="descText"></div>
+        <span aria-hidden="true">Ausschnitt, vergrößert</span>
+      </div>
+    </div>
+
+    <p class="desc"><b>Diese Vorlage</b><span id="descText"></span></p>
+
+    <div class="meters">
+      <div class="meter"><small>Kontrast Linien/Punkte ↔ Hintergrund</small><b id="crLines"></b><span id="crLinesTag"></span></div>
+      <div class="meter"><small>Kontrast Schrift ↔ Hintergrund</small><b id="crPen"></b><span id="crPenTag"></span></div>
+      <div class="meter"><small>Schrift hebt sich von Linien ab?</small><b id="crPenLines"></b><span id="crPenLinesTag"></span></div>
+    </div>
+    <p class="sr" id="announce" aria-live="polite"></p>
+
+    <div class="actions">
+      <button class="primary" id="dl" type="button">PDF speichern</button>
+      <button class="ghost hidden" id="dlFile" type="button">Nur herunterladen</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <p class="fname" id="fname"></p>
+
+    <div class="speech" role="group" aria-labelledby="hSpeech">
+      <h2 class="h2" id="hSpeech">Vorlesen</h2>
+      <div id="speechOn">
+        <div class="actions">
+          <button class="btn" type="button" id="readAll">Einstellungen vorlesen</button>
+          <button class="btn" type="button" id="readStop">Stopp</button>
+          <div class="rate">
+            <label for="rate">Sprechtempo</label>
+            <select id="rate">
+              <option value="0.75">langsam</option>
+              <option value="0.9">etwas langsamer</option>
+              <option value="1">normal</option>
+              <option value="1.2">schnell</option>
+            </select>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="speakChanges"> Änderungen sofort ansagen</label>
+        <p class="hint">Liest mit der deutschen Stimme des Geräts vor, auch ohne Internet. Wenn VoiceOver eingeschaltet ist, wird das nicht gebraucht.</p>
+      </div>
+      <p class="hint hidden" id="speechOff">Vorlesen wird von diesem Browser nicht unterstützt. VoiceOver oder „Auswahl sprechen“ des Geräts funktionieren weiterhin.</p>
+    </div>
+
+    <details>
+      <summary>So kommt die Vorlage in Goodnotes</summary>
+      <ol>
+        <li>„PDF speichern“ antippen. Am iPad öffnet sich das Teilen-Menü: dort Goodnotes wählen oder „In Dateien sichern“. Am Computer landet das PDF im Download-Ordner.</li>
+        <li>In Goodnotes beim Anlegen eines Notizbuchs (oder über „Papiervorlage ändern“) die Vorlagen-Auswahl öffnen und das PDF über „Importieren“ als eigene Vorlage hinzufügen.</li>
+        <li>Neue Seiten im Notizbuch übernehmen dann automatisch diese Vorlage.</li>
+      </ol>
+      <p class="hint">Tipp: Bei dunklem Hintergrund in Goodnotes eine helle Stiftfarbe wählen. Die Stiftfarbe hier dient nur zur Probe – sie wird nicht ins PDF geschrieben.</p>
+    </details>
+
+    <details>
+      <summary>Bedienung mit VoiceOver, Sprachsteuerung und Diktat</summary>
+      <ul>
+        <li><b>VoiceOver:</b> Mit dem Rotor auf „Überschriften“ stellen und von Bereich zu Bereich springen. Schieberegler mit einem Finger nach oben oder unten wischen. Die Vorschau wird als Text beschrieben.</li>
+        <li><b>Sprachsteuerung</b> (Einstellungen → Bedienungshilfen → Sprachsteuerung): Knöpfe beim Namen nennen, z. B. „Tippe Weiß auf Schwarz“, „Tippe Linien dicker“, „Tippe Gepunktet“, „Tippe Kariert 10 mm“ oder „Tippe PDF speichern“. „Zeige Namen“ oder „Zeige Nummern“ blendet alle Bedienelemente ein.</li>
+        <li><b>Diktat:</b> In die Farbcode-Felder kann mit der Mikrofon-Taste der Tastatur diktiert werden.</li>
+        <li><b>Zoom:</b> Mit „Schrift: Sehr groß“ wird die Seite einspaltig, die Vorschau steht dann unter den Einstellungen.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<footer class="vs-foot" id="ueber">
+  <div class="vs-wrap">
+    <div style="flex:1 1 24rem;min-width:0">
+      <p class="t">ViSteps – Werkzeuge und Fortbildung rund ums Sehen</p>
+      <p class="vs-muted">ViPages ist ein Werkzeug von ViSteps. Von Barbara Remer. Inhalte unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a>, Programmcode unter <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>. <a href="https://github.com/visteps/visteps.github.io">Quellcode auf GitHub</a>. Version 0.9 (Testphase).</p>
+    </div>
+    <nav aria-label="Rechtliches und Kontakt">
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="../barrierefreiheit.html">Barrierefreiheit</a>
+      <a href="../impressum.html#kontakt">Feedback geben</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(() => {
+  const FORMATS = {
+    ipad11sp:{w:157.8,h:227.1,slug:'iPad11-hoch',   name:'iPad 11 Zoll, hochkant'},
+    ipad11sl:{w:227.1,h:157.8,slug:'iPad11-quer',   name:'iPad 11 Zoll, quer'},
+    ipad102p:{w:155.9,h:207.8,slug:'iPad10-2-hoch', name:'iPad 10,2 Zoll, hochkant'},
+    ipad102l:{w:207.8,h:155.9,slug:'iPad10-2-quer', name:'iPad 10,2 Zoll, quer'},
+    ipad13p:{w:198.6,h:264.8,slug:'iPadPro13-hoch', name:'iPad Pro 13 Zoll, hochkant'},
+    ipad13l:{w:264.8,h:198.6,slug:'iPadPro13-quer', name:'iPad Pro 13 Zoll, quer'},
+    ipad11p:{w:160.5,h:232.8,slug:'iPadPro11-hoch', name:'iPad Pro 11 Zoll, hochkant'},
+    ipad11l:{w:232.8,h:160.5,slug:'iPadPro11-quer', name:'iPad Pro 11 Zoll, quer'},
+    a4p:{w:210,h:297,slug:'A4-hoch', name:'DIN A4, hochkant'},
+    a4l:{w:297,h:210,slug:'A4-quer', name:'DIN A4, quer'}
+  };
+  const PRESETS = [
+    {id:'sw-weiss',  name:'Schwarz auf Weiß',      bg:'#FFFFFF', fg:'#000000', ac:'#000000', pen:'#1F3FBF'},
+    {id:'weiss-sw',  name:'Weiß auf Schwarz',      bg:'#000000', fg:'#FFFFFF', ac:'#FFFFFF', pen:'#66CCFF'},
+    {id:'sw-gelb',   name:'Schwarz auf Gelb',      bg:'#FFE94D', fg:'#000000', ac:'#000000', pen:'#0B1F7A'},
+    {id:'gelb-sw',   name:'Gelb auf Schwarz',      bg:'#000000', fg:'#FFE600', ac:'#FFE600', pen:'#FFFFFF'},
+    {id:'weiss-blau',name:'Weiß auf Dunkelblau',   bg:'#0B1E3F', fg:'#FFFFFF', ac:'#FFE600', pen:'#FFE600'},
+    {id:'blau-weiss',name:'Blau auf Weiß',         bg:'#FFFFFF', fg:'#0047FF', ac:'#0026A3', pen:'#000000'},
+    {id:'creme',     name:'Braun auf Creme',       bg:'#FFF6DC', fg:'#6B4E00', ac:'#3D2C00', pen:'#000000'},
+    {id:'dezent',    name:'Grau auf Weiß (dezent)',bg:'#FFFFFF', fg:'#8E949A', ac:'#4A4F55', pen:'#000000'},
+    {id:'dunkel',    name:'Grau auf Anthrazit',    bg:'#1E1E1E', fg:'#8A8A8A', ac:'#CFCFCF', pen:'#FFFFFF'},
+    // klassische Millimeterpapier-Farben – nur bei Millimeterpapier sichtbar
+    {id:'mm-orange', name:'Orange auf Weiß (klassisch)', papers:['mm'], bg:'#FFFFFF', fg:'#F08A24', ac:'#C25A00', pen:'#000000'},
+    {id:'mm-gruen',  name:'Grün auf Weiß',          papers:['mm'], bg:'#FFFFFF', fg:'#3FA46A', ac:'#1E6B3E', pen:'#000000'},
+    {id:'mm-blau',   name:'Blau auf Weiß (hell)',   papers:['mm'], bg:'#FFFFFF', fg:'#4A90D9', ac:'#1F5FA8', pen:'#000000'},
+    {id:'mm-sepia',  name:'Sepia auf Chamois',      papers:['mm'], bg:'#FBF3DF', fg:'#B98A4E', ac:'#7A5320', pen:'#000000'}
+  ];
+  const COLORS = [
+    ['Weiß','#FFFFFF'],['Creme','#FFF6DC'],['Zitronengelb','#FFE94D'],['Signalgelb','#FFE600'],['Orange','#FF8C00'],
+    ['Rot','#D00000'],['Hellgrün','#7CFF6B'],['Grün','#00873C'],['Hellblau','#66CCFF'],['Blau','#0047FF'],
+    ['Royalblau','#1F3FBF'],['Dunkelblau','#0026A3'],['Marineblau','#0B1F7A'],['Nachtblau','#0B1E3F'],
+    ['Braun','#6B4E00'],['Dunkelbraun','#3D2C00'],['Hellgrau','#CFCFCF'],['Grau','#8E949A'],['Mittelgrau','#8A8A8A'],
+    ['Dunkelgrau','#4A4F55'],['Anthrazit','#1E1E1E'],['Schwarz','#000000'],
+    ['Millimeter-Orange','#F08A24'],['Dunkelorange','#C25A00'],['Millimeter-Grün','#3FA46A'],['Dunkelgrün','#1E6B3E'],
+    ['Millimeter-Blau','#4A90D9'],['Stahlblau','#1F5FA8'],['Chamois','#FBF3DF'],['Sepia','#B98A4E'],['Dunkelsepia','#7A5320']
+  ];
+  const DEFAULTS = {type:'grid5', spacing:12, preset:'sw-weiss', bg:'#FFFFFF', fg:'#000000', ac:'#000000', pen:'#1F3FBF',
+    width:0.4, accentEvery:2, accentWidth:0.9, format:'ipad11sp', mTop:15, mSide:8, frame:true,
+    dotStep:5, dotSize:0.8, marginSide:'none', marginW:20, bleed:false};
+  const STEP = {spacing:0.5, width:0.05, accentWidth:0.05, mTop:1, mSide:1, dotStep:0.5, dotSize:0.05, marginW:1};
+
+  let S = {...DEFAULTS};
+  try {
+    const saved = JSON.parse(localStorage.getItem('vipages-settings')||'null');
+    if(saved){
+      if(saved.marginLine && !saved.marginSide) saved.marginSide='left';   // ältere Version: Randlinie links
+      delete saved.marginLine;
+      S = {...S, ...saved};
+    }
+  } catch(e){}
+  if(!FORMATS[S.format]) S.format = DEFAULTS.format;
+  const save = () => { try{ localStorage.setItem('vipages-settings', JSON.stringify(S)); }catch(e){} };
+
+  let UI = {theme:'auto', size:'m', speak:false, rate:1};
+  try { const u = JSON.parse(localStorage.getItem('visteps-ui')||'null'); if(u) UI = {...UI, ...u}; } catch(e){}
+  const saveUI = () => { try{ localStorage.setItem('visteps-ui', JSON.stringify(Object.assign((()=>{try{return JSON.parse(localStorage.getItem('visteps-ui')||'{}')||{}}catch(e){return {}}})(), UI))); }catch(e){} };
+
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const fmt = (n,d=2) => (Math.round(n*10**d)/10**d).toString().replace('.',',');
+
+  // ---------- Farbe & Kontrast ----------
+  const hexToRgb = h => { const n=parseInt(h.slice(1),16); return [(n>>16)&255,(n>>8)&255,n&255]; };
+  const lum = h => hexToRgb(h).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)})
+                     .reduce((a,v,i)=>a+v*[0.2126,0.7152,0.0722][i],0);
+  const contrast = (a,b) => { const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p); return (x+0.05)/(y+0.05); };
+  const cat = (r,hi,mid) => r>=hi ? 'sehr gut' : r>=mid ? 'ausreichend' : 'gering';
+  const tag = c => `<span class="tag ${c==='sehr gut'?'t-hi':c==='ausreichend'?'t-mid':'t-lo'}">${c}</span>`;
+  const colorEntry = h => COLORS.find(c=>c[1].toLowerCase()===String(h).toLowerCase());
+  const colorName = h => { const c=colorEntry(h); return c ? c[0] : 'eigene Farbe'; };
+  const normHex = v => { const m=String(v).trim().match(/^#?([0-9a-f]{6})$/i); return m ? '#'+m[1].toUpperCase() : null; };
+
+  // ---------- Papiersorten (Bausteine) ----------
+  // Jeder Baustein: id (bleibt stabil, steht in gespeicherten Einstellungen), label (Knopf), ctl (welche
+  // Einstellungen sichtbar sind), onSelect (Voreinstellungen beim Wechsel), build (Geometrie in der
+  // Schreibfläche), text (Beschreibung), file (Teil des Dateinamens), pen (Lage der Probeschrift).
+  // Neue Sorte = neuer Eintrag in PAPERS; sonst muss nichts geändert werden.
+
+  // Raster aus Linien. box = Schreibfläche, align = Lage des Rasters (left/right/center), ac = jede n-te Linie kräftiger
+  function gridBuild(box, step, ac, align, kindFor){
+    const nx=Math.floor((box.x1-box.x0)/step+1e-9), ny=Math.floor((box.y1-box.y0)/step+1e-9);
+    const ox = align==='left' ? box.x0 : align==='right' ? box.x1-nx*step : box.x0+((box.x1-box.x0)-nx*step)/2;
+    const oy = box.y0+((box.y1-box.y0)-ny*step)/2;
+    const k = kindFor || (i => ac>0 && i%ac===0 ? 'ac' : 'fg');
+    const lines=[];
+    // randlos: Linien laufen über die ganze Fläche bis an die Kante
+    const ax0 = S.bleed ? box.x0 : ox, ax1 = S.bleed ? box.x1 : ox+nx*step;
+    const ay0 = S.bleed ? box.y0 : oy, ay1 = S.bleed ? box.y1 : oy+ny*step;
+    for(let i=0;i<=nx;i++){ const x=ox+i*step; lines.push({x1:x,y1:ay0,x2:x,y2:ay1,kind:k(i)}); }
+    for(let j=0;j<=ny;j++){ const y=oy+j*step; lines.push({x1:ax0,y1:y,x2:ax1,y2:y,kind:k(j)}); }
+    return {area:{x:ox,y:oy,w:nx*step,h:ny*step}, full:{x:ax0,y:ay0,w:ax1-ax0,h:ay1-ay0}, step, lines, dots:[]};
+  }
+  const PAPERS = [
+    { id:'grid5', label:'Kariert 5 mm', ctl:['accent','margin'], onSelect:s=>{ if(s.accentEvery==0) s.accentEvery=2; },
+      build:(b,ac,al)=>gridBuild(b,5,ac,al),
+      text:()=>'Kariert mit 5-mm-Kästchen', file:()=>'kariert-5mm',
+      accentHint:n=>`Betonte Linien alle ${fmt(5*n,1)} mm – z. B. 1-cm-Raster bei 5-mm-Karos.`,
+      pen:g=>({y:g.area.y+15, size:8}) },
+    { id:'grid10', label:'Kariert 10 mm', ctl:['accent','margin'], onSelect:s=>{ if(s.accentEvery==2) s.accentEvery=0; },
+      build:(b,ac,al)=>gridBuild(b,10,ac,al),
+      text:()=>'Kariert mit 10-mm-Kästchen', file:()=>'kariert-10mm',
+      accentHint:n=>`Betonte Linien alle ${fmt(10*n,1)} mm.`,
+      pen:g=>({y:g.area.y+20, size:8}) },
+    { id:'lined', label:'Liniert', ctl:['spacing','accent','margin'], onSelect:s=>{ s.accentEvery=0; },
+      build:(b,ac)=>{
+        const step=+S.spacing, lines=[]; let k=1;
+        for(let y=b.y0+step; y<=b.y1+1e-9; y+=step, k++) lines.push({x1:b.x0,y1:y,x2:b.x1,y2:y,kind:ac>0&&k%ac===0?'ac':'fg'});
+        return {area:{x:b.x0,y:b.y0,w:b.x1-b.x0,h:b.y1-b.y0}, step, lines, dots:[]};
+      },
+      text:()=>`Liniert, Zeilenabstand ${fmt(+S.spacing,1)} mm`, file:()=>'liniert-'+fmt(+S.spacing,1).replace(',','-')+'mm',
+      accentHint:n=>`Jede ${n}. Zeile wird betont.`,
+      pen:g=>({y:g.area.y+g.step*1.88, size:g.step*0.62}) },
+    { id:'dots', label:'Gepunktet', ctl:['dotStep','dotSize','accent','margin'], unit:'Punkt', onSelect:s=>{ s.accentEvery=0; },
+      build:(b,ac,al)=>{
+        const step=+S.dotStep, g=gridBuild(b,step,0,al), nx=Math.round(g.area.w/step), ny=Math.round(g.area.h/step), dots=[];
+        for(let i=0;i<=nx;i++) for(let j=0;j<=ny;j++)
+          dots.push({x:g.area.x+i*step, y:g.area.y+j*step, kind: ac>0 && i%ac===0 && j%ac===0 ? 'ac':'fg'});
+        return {area:g.area, full:g.full, step, lines:[], dots};
+      },
+      text:()=>`Gepunktet, Punktabstand ${fmt(+S.dotStep,1)} mm, Punkte ${fmt(S.dotSize)} mm groß`,
+      file:()=>'gepunktet-'+fmt(+S.dotStep,1).replace(',','-')+'mm',
+      accentHint:n=>`Jeder ${n}. Punkt in beide Richtungen wird größer und in der Farbe für kräftige Linien gezeichnet – Orientierung alle ${fmt(S.dotStep*n,1)} mm.`,
+      widthLabel:'Rahmen und Korrekturrand', widthHint:'Gilt hier nur für Rahmen und Korrekturrand; die Punkte stellst du oben ein.',
+      pen:g=>({y:g.area.y+g.step*Math.max(2,Math.ceil(10/g.step)), size:Math.min(8,g.step*1.6)}) },
+    { id:'mm', label:'Millimeterpapier', ctl:['margin'], strongAlways:true, onSelect:()=>{},
+      build:(b,ac,al)=>{
+        // auf ganze Zentimeter kürzen, damit das Raster mit einer Zentimeterlinie endet
+        if(S.bleed) return gridBuild(b,1,0,al==='right'?'right':'left', i=> i%10===0 ? 'ac' : i%5===0 ? 'fg' : 'fine');
+        const box={...b}; const w=Math.floor((b.x1-b.x0)/10)*10, h=Math.floor((b.y1-b.y0)/10)*10;
+        const fx = al==='left' ? b.x0 : al==='right' ? b.x1-w : b.x0+((b.x1-b.x0)-w)/2, fy=b.y0+((b.y1-b.y0)-h)/2;
+        Object.assign(box,{x0:fx,x1:fx+w,y0:fy,y1:fy+h});
+        return gridBuild(box,1,0,'left', i=> i%10===0 ? 'ac' : i%5===0 ? 'fg' : 'fine');
+      },
+      text:()=>'Millimeterpapier: feine Linien jeden Millimeter, Linien alle 5 mm, kräftige Linien jeden Zentimeter',
+      file:()=>'millimeter',
+      widthLabel:'Linien alle 5 mm', widthHint:'Die feinen Millimeterlinien sind halb so stark, die Zentimeterlinien stellst du unter „Kräftige Linien“ ein.',
+      pen:g=>({y:g.area.y+10, size:6}) }
+  ];
+  const PAPER = id => PAPERS.find(p=>p.id===id) || PAPERS[0];
+  if(!PAPERS.some(p=>p.id===S.type)) S.type = DEFAULTS.type;
+
+  // ---------- Geometrie (mm, Ursprung oben links) ----------
+  function geometry(){
+    const F = FORMATS[S.format], W=F.w, H=F.h, P=PAPER(S.type);
+    const ac = P.ctl.includes('accent') ? +S.accentEvery : 0;
+    const side = P.ctl.includes('margin') ? S.marginSide : 'none';
+    const mw = side==='none' ? 0 : +S.marginW;
+    const box = S.bleed ? {x0:0, x1:W, y0:0, y1:H} : {x0:S.mSide, x1:W-S.mSide, y0:S.mTop, y1:H-S.mSide};
+    if(side==='left') box.x0 += mw; if(side==='right') box.x1 -= mw;
+    const align = side==='left' ? 'left' : side==='right' ? 'right' : 'center';
+    const g = P.build(box, ac, align);
+    g.W=W; g.H=H; g.ac=ac; g.side=side; g.P=P;
+    if(S.bleed){
+      // Probeschrift und Ausschnitt richten sich nach dem ersten vollen Kästchen; Linien und Rand gehen bis zur Kante
+      const fb = g.full || g.area;
+      g.area = {...g.area};
+      if(side==='left'){ g.area.w += g.area.x - box.x0; g.area.x = box.x0; }
+      if(side==='right'){ g.area.w = box.x1 - g.area.x; }
+      g.area.y = fb.y; g.area.h = fb.h;
+    }
+    // Rahmen umfasst Schreibfläche und Korrekturrand
+    g.frame = {x:g.area.x - (side==='left'?mw:0), y:g.area.y, w:g.area.w+mw, h:g.area.h};
+    if(side!=='none'){ const mx = side==='left' ? g.area.x : g.area.x+g.area.w; g.lines.push({x1:mx,y1:g.area.y,x2:mx,y2:g.area.y+g.area.h,kind:'ac'}); }
+    g.frameW = (ac>0 || P.strongAlways) ? S.accentWidth : S.width;
+    return g;
+  }
+  const lineStyle = k => k==='ac' ? {c:S.ac, w:S.accentWidth} : k==='fine' ? {c:S.fg, w:S.width*0.5} : {c:S.fg, w:S.width};
+  const dotStyle  = k => k==='ac' ? {c:S.ac, r:S.dotSize*0.8} : {c:S.fg, r:S.dotSize/2};
+  const PASSES = ['fine','fg','ac'];
+
+  // ---------- Vorschau ----------
+  function svg(g, viewBox, pxW, withPen){
+    let s=`<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="${viewBox.join(' ')}" width="${pxW}" height="${Math.round(pxW*viewBox[3]/viewBox[2])}">`;
+    s+=`<rect x="0" y="0" width="${g.W}" height="${g.H}" fill="${S.bg}"/>`;
+    for(const pass of PASSES){
+      const st=lineStyle(pass); let d='';
+      for(const l of g.lines) if(l.kind===pass) d+=`M${l.x1} ${l.y1}L${l.x2} ${l.y2}`;
+      if(d) s+=`<path d="${d}" stroke="${st.c}" stroke-width="${st.w}" fill="none"/>`;
+    }
+    for(const pass of ['fg','ac']){
+      const st=dotStyle(pass);
+      for(const p of g.dots) if(p.kind===pass) s+=`<circle cx="${p.x}" cy="${p.y}" r="${st.r}" fill="${st.c}"/>`;
+    }
+    if(S.frame && !S.bleed) s+=`<rect x="${g.frame.x}" y="${g.frame.y}" width="${g.frame.w}" height="${g.frame.h}" fill="none" stroke="${S.ac}" stroke-width="${g.frameW}"/>`;
+    if(withPen){
+      const p=g.P.pen(g);
+      s+=`<text x="${g.area.x + 4}" y="${p.y}" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, sans-serif" font-size="${p.size}" fill="${S.pen}" font-weight="700">Probe 3 + 4 = 7</text>`;
+    }
+    return s+'</svg>';
+  }
+
+  // ---------- Beschreibung (sichtbar, für Screenreader und Vorlesen) ----------
+  const typeText = () => PAPER(S.type).text();
+  const sideText = s => s==='left' ? 'links' : 'rechts';
+  function describe(){
+    const P=PAPER(S.type), p=[];
+    const ac = P.ctl.includes('accent') ? +S.accentEvery : 0;
+    p.push(typeText()+'.');
+    if(S.type==='dots') p.push(`Punkte ${colorName(S.fg)} auf ${colorName(S.bg)}.`);
+    else if(S.type==='mm') p.push(`Linien ${colorName(S.fg)} auf ${colorName(S.bg)}, 5-mm-Linien ${fmt(S.width)} mm stark, Zentimeterlinien ${colorName(S.ac)}, ${fmt(S.accentWidth)} mm.`);
+    else p.push(`Linien ${colorName(S.fg)} auf ${colorName(S.bg)}, ${fmt(S.width)} mm stark.`);
+    if(ac>0) p.push(S.type==='dots' ? `Jeder ${ac}. Punkt größer, in ${colorName(S.ac)}.` : `Jede ${ac}. Linie kräftiger: ${colorName(S.ac)}, ${fmt(S.accentWidth)} mm.`);
+    if(P.ctl.includes('margin') && S.marginSide!=='none') p.push(`Korrekturrand ${sideText(S.marginSide)}, ${S.marginW} mm breit.`);
+    if(S.bleed){
+      p.push(`Format ${FORMATS[S.format].name}.`);
+      p.push('Randlos, das Papier reicht bis an die Seitenkante.');
+    } else {
+      if(S.frame) p.push('Rahmen um die Schreibfläche.');
+      p.push(`Format ${FORMATS[S.format].name}.`);
+      p.push(`Kopfbereich ${S.mTop} mm, Seitenränder ${S.mSide} mm.`);
+    }
+    return p.join(' ');
+  }
+  const forSpeech = t => t.replace(/(\d)-mm/g,'$1-Millimeter').replace(/\bmm\b/g,'Millimeter');
+
+  let C = null, prevCats = null, lastNote = '';
+  function render(){
+    const g=geometry();
+    const stage=document.querySelector('.previewwrap');
+    const avail=Math.max(240, Math.min(stage.clientWidth-44, 560));
+    const fullW = Math.min(avail*0.58, 380*g.W/Math.max(g.W,g.H)*1.25);
+    $('pageFull').innerHTML = svg(g,[0,0,g.W,g.H], Math.round(fullW), true);
+    $('pageDetail').innerHTML = svg(g,[Math.max(0,g.area.x-4), Math.max(0,g.area.y-4), 70, 55], Math.round(Math.min(avail*0.38, 240)), true);
+    $('descText').textContent = describe();
+
+    const r1=contrast(S.fg,S.bg), r2=contrast(S.pen,S.bg), r3=contrast(S.pen,S.fg);
+    C = {r1,r2,r3, c1:cat(r1,4.5,3), c2:cat(r2,7,4.5), c3:cat(r3,3,1.8)};
+    $('crLines').textContent=fmt(r1,1)+' : 1'; $('crLinesTag').innerHTML=tag(C.c1);
+    $('crPen').textContent=fmt(r2,1)+' : 1';   $('crPenTag').innerHTML=tag(C.c2);
+    $('crPenLines').textContent=fmt(r3,1)+' : 1'; $('crPenLinesTag').innerHTML=tag(C.c3);
+    $('fname').textContent = filename();
+
+    lastNote='';
+    if(prevCats){
+      const n=[];
+      if(prevCats.c1!==C.c1) n.push(`Kontrast der Linien jetzt ${C.c1}.`);
+      if(prevCats.c2!==C.c2) n.push(`Kontrast der Schrift jetzt ${C.c2}.`);
+      if(prevCats.c3!==C.c3) n.push(`Abstand der Schrift zu den Linien jetzt ${C.c3}.`);
+      lastNote=n.join(' ');
+      if(lastNote) $('announce').textContent = lastNote;
+    }
+    prevCats={c1:C.c1,c2:C.c2,c3:C.c3};
+  }
+
+  // ---------- PDF (Vektor, ohne Bibliothek) ----------
+  function makePDF(){
+    const g=geometry(), k=72/25.4, PW=g.W*k, PH=g.H*k;
+    const n = v => (Math.round(v*1000)/1000).toString();
+    const rgb = h => hexToRgb(h).map(v=>n(v/255)).join(' ');
+    const X = mm => n(mm*k), Y = mm => n(PH - mm*k);
+    const c=[];
+    c.push(`${rgb(S.bg)} rg 0 0 ${n(PW)} ${n(PH)} re f`);
+    c.push('0 J 0 j');
+    for(const pass of PASSES){
+      const ls=g.lines.filter(l=>l.kind===pass); if(!ls.length) continue;
+      const st=lineStyle(pass);
+      c.push(`${rgb(st.c)} RG ${n(st.w*k)} w`);
+      for(const l of ls) c.push(`${X(l.x1)} ${Y(l.y1)} m ${X(l.x2)} ${Y(l.y2)} l`);
+      c.push('S');
+    }
+    for(const pass of ['fg','ac']){
+      const ds=g.dots.filter(p=>p.kind===pass); if(!ds.length) continue;
+      const st=dotStyle(pass), r=st.r*k, m=0.5523*r;
+      c.push(`${rgb(st.c)} rg`);
+      for(const p of ds){
+        const x=p.x*k, y=PH-p.y*k;
+        c.push(`${n(x+r)} ${n(y)} m ${n(x+r)} ${n(y+m)} ${n(x+m)} ${n(y+r)} ${n(x)} ${n(y+r)} c ${n(x-m)} ${n(y+r)} ${n(x-r)} ${n(y+m)} ${n(x-r)} ${n(y)} c ${n(x-r)} ${n(y-m)} ${n(x-m)} ${n(y-r)} ${n(x)} ${n(y-r)} c ${n(x+m)} ${n(y-r)} ${n(x+r)} ${n(y-m)} ${n(x+r)} ${n(y)} c`);
+      }
+      c.push('f');
+    }
+    if(S.frame && !S.bleed){
+      c.push(`${rgb(S.ac)} RG ${n(g.frameW*k)} w 2 j`);
+      c.push(`${X(g.frame.x)} ${Y(g.frame.y+g.frame.h)} ${n(g.frame.w*k)} ${n(g.frame.h*k)} re S`);
+    }
+    const stream=c.join('\n');
+    const title = filename().replace(/\.pdf$/,'');
+    const objs=[
+      '<< /Type /Catalog /Pages 2 0 R /Lang (de-DE) >>',
+      '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(PW)} ${n(PH)}] /Resources << >> /Contents 4 0 R >>`,
+      `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+      `<< /Title (${title}) /Creator (ViPages) /Producer (ViPages) >>`
+    ];
+    let out='%PDF-1.4\n'; const offs=[];
+    objs.forEach((o,i)=>{ offs.push(out.length); out+=`${i+1} 0 obj\n${o}\nendobj\n`; });
+    const xref=out.length;
+    out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('');
+    out+=`trailer\n<< /Size ${objs.length+1} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+    return new TextEncoder().encode(out);
+  }
+
+  function filename(){
+    const P = PAPER(S.type);
+    const t = P.file() + (P.ctl.includes('margin') && S.marginSide!=='none' ? '_rand-'+sideText(S.marginSide) : '') + (S.bleed ? '_randlos' : '');
+    const p = PRESETS.find(p=>p.id===S.preset);
+    const scheme = p && p.bg===S.bg && p.fg===S.fg && p.ac===S.ac ? p.id : 'eigene-farben';
+    const w = S.type==='dots' ? 'punkt-'+fmt(S.dotSize,2).replace(',','-')+'mm' : 'strich-'+fmt(S.width,2).replace(',','-')+'mm';
+    return `ViPages_${t}_${scheme}_${w}_${FORMATS[S.format].slug}.pdf`;
+  }
+
+  // ---------- Optionsgruppen (Pfeiltasten wie Radio-Buttons) ----------
+  function radioKeys(group){
+    group.addEventListener('keydown', e=>{
+      const items=[...group.querySelectorAll('[role=radio]')].filter(b=>!b.classList.contains('hidden'));
+      const i=items.indexOf(document.activeElement); if(i<0) return;
+      let j=null;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown') j=(i+1)%items.length;
+      else if(e.key==='ArrowLeft'||e.key==='ArrowUp') j=(i-1+items.length)%items.length;
+      else if(e.key==='Home') j=0; else if(e.key==='End') j=items.length-1;
+      if(j===null) return;
+      e.preventDefault(); items[j].focus(); items[j].click();
+    });
+  }
+  function setChecked(group, pred){
+    const items=[...group.querySelectorAll('[role=radio]')].filter(b=>!b.classList.contains('hidden')); let any=false;
+    items.forEach(b=>{ const on=!!pred(b); any=any||on; b.setAttribute('aria-checked', on); b.tabIndex = on?0:-1; });
+    if(!any && items[0]) items[0].tabIndex=0;
+  }
+
+  // ---------- Änderungen ansagen ----------
+  const LABEL = {bg:'Hintergrund', fg:'Linien', ac:'Kräftige Linien und Rand', pen:'Stiftfarbe'};
+  function msgFor(key){
+    switch(key){
+      case 'type': return typeText();
+      case 'spacing': return `Zeilenabstand ${fmt(+S.spacing,1)} mm`;
+      case 'preset': { const p=PRESETS.find(p=>p.id===S.preset); return p?p.name:''; }
+      case 'bg': case 'fg': case 'ac': case 'pen': return `${LABEL[key]}: ${colorName(S[key])}`;
+      case 'width': return `Linien ${fmt(S.width)} mm`;
+      case 'accentEvery': return S.accentEvery>0 ? `Jede ${S.accentEvery}. Linie kräftiger` : 'Keine kräftigeren Linien';
+      case 'accentWidth': return `Kräftige Linien ${fmt(S.accentWidth)} mm`;
+      case 'format': return FORMATS[S.format].name;
+      case 'mTop': return `Kopfbereich ${S.mTop} mm`;
+      case 'mSide': return `Seitenränder ${S.mSide} mm`;
+      case 'frame': return S.frame ? 'Rahmen an' : 'Rahmen aus';
+      case 'dotStep': return `Punktabstand ${fmt(+S.dotStep,1)} mm`;
+      case 'dotSize': return `Punkte ${fmt(S.dotSize)} mm`;
+      case 'marginSide': return S.marginSide==='none' ? 'Kein Korrekturrand' : `Korrekturrand ${sideText(S.marginSide)}`;
+      case 'marginW': return `Korrekturrand ${S.marginW} mm breit`;
+      case 'bleed': return S.bleed ? 'Randlos an' : 'Randlos aus';
+    }
+    return '';
+  }
+
+  const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  let voices=[];
+  const loadVoices = () => { try{ voices = synth.getVoices().filter(v=>/^de/i.test(v.lang)); }catch(e){ voices=[]; } };
+  if(synth){ loadVoices(); try{ synth.addEventListener('voiceschanged', loadVoices); }catch(e){} }
+  function speak(text){
+    if(!synth || !text) return;
+    try{
+      synth.cancel();
+      const u=new SpeechSynthesisUtterance(forSpeech(text));
+      u.lang='de-DE'; u.rate=+UI.rate||1;
+      const v = voices.find(v=>v.lang==='de-DE' && v.localService) || voices.find(v=>v.lang==='de-DE') || voices[0];
+      if(v) u.voice=v;
+      synth.speak(u);
+    }catch(e){}
+  }
+  let speakTimer=null;
+  function changed(key){
+    if(!UI.speak) return;
+    const msg = [msgFor(key), lastNote].filter(Boolean).join('. ');
+    clearTimeout(speakTimer); speakTimer=setTimeout(()=>speak(msg), 450);
+  }
+  function readAll(){
+    if(!C) return;
+    const say = r => fmt(r,1).replace(/,0$/,'') + ' zu 1';
+    speak(describe() + ` Kontrast der Linien zum Hintergrund ${say(C.r1)}, ${C.c1}. Kontrast der Schrift zum Hintergrund ${say(C.r2)}, ${C.c2}. Abstand der Schrift zu den Linien ${C.c3}.`);
+  }
+
+  // ---------- Zustand ändern ----------
+  function set(key, val, quiet){
+    S[key]=val;
+    if(['bg','fg','ac'].includes(key)) S.preset='';
+    sync();
+    if(!quiet) changed(key);
+  }
+
+  // ---------- UI aufbauen ----------
+  const presetsEl=$('presets');
+  PRESETS.forEach(p=>{
+    const b=document.createElement('button'); b.type='button'; b.className='preset'; b.dataset.id=p.id; b.setAttribute('role','radio');
+    b.innerHTML=`<span class="swatch" aria-hidden="true" style="background:${p.bg}"><i style="top:9px;background:${p.fg}"></i><i style="top:21px;background:${p.ac}"></i></span><span class="pname">${p.name}</span>`;
+    b.onclick=()=>{ Object.assign(S,{preset:p.id,bg:p.bg,fg:p.fg,ac:p.ac,pen:p.pen}); sync(); changed('preset'); };
+    presetsEl.appendChild(b);
+  });
+  radioKeys(presetsEl);
+
+  const typeEl=$('type');
+  PAPERS.forEach(P=>{
+    const b=document.createElement('button'); b.type='button'; b.setAttribute('role','radio'); b.dataset.v=P.id; b.textContent=P.label;
+    b.onclick=()=>{ if(S.type!==P.id){ S.type=P.id; P.onSelect(S); } sync(); changed('type'); };
+    typeEl.appendChild(b);
+  });
+  radioKeys(typeEl);
+
+  // Schieberegler
+  ['spacing','width','accentWidth','mTop','mSide','dotStep','dotSize','marginW'].forEach(id=>{
+    $(id).addEventListener('input', e=> set(id, Math.round(+e.target.value*100)/100));
+  });
+  document.querySelectorAll('.step').forEach(b=> b.addEventListener('click', ()=>{
+    const id=b.dataset.for, r=$(id), dir=+b.dataset.dir;
+    let v = +S[id] + dir*STEP[id];
+    v = Math.min(+r.max, Math.max(+r.min, Math.round(v*100)/100));
+    set(id, v);
+  }));
+  $('frame').addEventListener('change', e=> set('frame', e.target.checked));
+  $('marginSide').addEventListener('change', e=> set('marginSide', e.target.value));
+  $('bleed').addEventListener('change', e=> set('bleed', e.target.checked));
+  $('accentEvery').addEventListener('change', e=> set('accentEvery', +e.target.value));
+  $('format').addEventListener('change', e=> set('format', e.target.value));
+
+  // Farben: benannte Liste, Farbcode, freie Wahl
+  const COLOR_IDS = {bg:['cBg','hBg','pBg'], fg:['cFg','hFg','pFg'], ac:['cAc','hAc','pAc'], pen:['cPen','hPen','pPen']};
+  Object.entries(COLOR_IDS).forEach(([key,[sel,hex,pick]])=>{
+    $(sel).addEventListener('change', e=>{ if(e.target.value!=='custom') set(key, e.target.value); });
+    const applyHex = el => {
+      const h=normHex(el.value);
+      if(h){ el.removeAttribute('aria-invalid'); $('hexErr').textContent=''; set(key, h); }
+      else { el.setAttribute('aria-invalid','true'); $('hexErr').textContent=`„${el.value}“ ist kein gültiger Farbcode. Bitte 6 Zeichen aus 0–9 und A–F eingeben, z. B. #FFE600.`; }
+    };
+    $(hex).addEventListener('change', e=> applyHex(e.target));
+    $(hex).addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); applyHex(e.target); } });
+    $(pick).addEventListener('input', e=> set(key, e.target.value.toUpperCase()));
+  });
+  function fillColorSelect(sel, value){
+    const known = colorEntry(value);
+    let html = known ? '' : `<option value="custom">Eigene Farbe (${value.toUpperCase()})</option>`;
+    html += COLORS.map(([n,h])=>`<option value="${h}">${n}</option>`).join('');
+    sel.innerHTML = html;
+    sel.value = known ? known[1] : 'custom';
+  }
+
+  // Darstellung der Seite
+  const themeEl=$('uiTheme'), sizeEl=$('uiSize');
+  themeEl.querySelectorAll('button').forEach(b=> b.onclick=()=>{ UI.theme=b.dataset.v; applyUI(); });
+  sizeEl.querySelectorAll('button').forEach(b=> b.onclick=()=>{ UI.size=b.dataset.v; applyUI(); });
+  radioKeys(themeEl); radioKeys(sizeEl);
+  function applyUI(){
+    root.setAttribute('data-ui', UI.theme);
+    if(UI.size==='m') root.removeAttribute('data-size'); else root.setAttribute('data-size', UI.size);
+    setChecked(themeEl, b=>b.dataset.v===UI.theme);
+    setChecked(sizeEl, b=>b.dataset.v===UI.size);
+    $('speakChanges').checked=!!UI.speak; $('rate').value=String(UI.rate);
+    saveUI();
+    requestAnimationFrame(render);
+  }
+
+  // Vorlesen
+  if(!synth){ $('speechOn').classList.add('hidden'); $('speechOff').classList.remove('hidden'); }
+  $('readAll').addEventListener('click', readAll);
+  $('readStop').addEventListener('click', ()=>{ try{ synth && synth.cancel(); }catch(e){} });
+  $('speakChanges').addEventListener('change', e=>{ UI.speak=e.target.checked; saveUI(); if(UI.speak) speak('Änderungen werden angesagt.'); });
+  $('rate').addEventListener('change', e=>{ UI.rate=+e.target.value; saveUI(); speak('So schnell spreche ich jetzt.'); });
+
+  function sync(){
+    if(S.accentWidth < S.width) S.accentWidth = S.width;
+    setChecked(typeEl, b=>b.dataset.v===S.type);
+    setChecked(presetsEl, b=>b.dataset.id===S.preset);
+    const P=PAPER(S.type), has = c => P.ctl.includes(c);
+    presetsEl.querySelectorAll('.preset').forEach(b=>{
+      const pr=PRESETS.find(p=>p.id===b.dataset.id);
+      b.classList.toggle('hidden', !!pr.papers && !pr.papers.includes(S.type));
+    });
+    setChecked(presetsEl, b=>b.dataset.id===S.preset);
+    $('presetHint').textContent = S.type==='mm' ? 'Die klassischen Millimeterpapier-Farben stehen am Ende der Liste. Sie haben weniger Kontrast – bei Sehbeeinträchtigung die Linien kräftiger stellen oder ein kontrastreiches Schema wählen.' : '';
+    $('spacingBox').classList.toggle('hidden',!has('spacing'));
+    $('dotStepBox').classList.toggle('hidden',!has('dotStep'));
+    $('dotSizeBox').classList.toggle('hidden',!has('dotSize'));
+    $('accentBox').classList.toggle('hidden',!has('accent'));
+    $('marginBox').classList.toggle('hidden',!has('margin'));
+    $('marginWBox').classList.toggle('hidden', S.marginSide==='none');
+    const ac = has('accent') ? +S.accentEvery : 0, side = has('margin') ? S.marginSide : 'none';
+    $('accentWidthBox').classList.toggle('hidden', ac==0 && !(S.frame && !S.bleed) && side==='none' && !P.strongAlways);
+    $('widthLbl').textContent = P.widthLabel || 'Linien';
+    $('widthHint').textContent = P.widthHint || '';
+    $('paperHint').textContent = S.type==='mm' ? 'Das Raster wird auf ganze Zentimeter gekürzt.' : '';
+    const dotsMode = P.unit==='Punkt';
+    $('accentLbl').textContent = dotsMode ? 'Jeder n-te Punkt größer' : 'Jede n-te Linie kräftiger';
+    [...$('accentEvery').options].forEach(o=>{ if(o.value!=='0') o.textContent = dotsMode ? `jeder ${o.value}. Punkt` : `jede ${o.value}. Linie`; });
+    $('accentHint').textContent = ac>0 && P.accentHint ? P.accentHint(ac) : '';
+    const mmText = (v,d) => fmt(v,d)+' mm', mmSpeak = (v,d) => fmt(v,d)+' Millimeter';
+    const ranges = {spacing:[+S.spacing,1], width:[S.width,2], accentWidth:[S.accentWidth,2], mTop:[S.mTop,0], mSide:[S.mSide,0],
+      dotStep:[+S.dotStep,1], dotSize:[S.dotSize,2], marginW:[S.marginW,0]};
+    for(const [id,[v,d]] of Object.entries(ranges)){
+      $(id).value=v; $(id).setAttribute('aria-valuetext', mmSpeak(v,d)); $(id+'Out').textContent=mmText(v,d);
+    }
+    $('accentEvery').value=String(S.accentEvery);
+    $('format').value=S.format;
+    $('frame').checked=S.frame; $('marginSide').value=S.marginSide; $('bleed').checked=!!S.bleed;
+    $('pageMarginsBox').classList.toggle('hidden', !!S.bleed);
+    for(const [key,[sel,hex,pick]] of Object.entries(COLOR_IDS)){
+      fillColorSelect($(sel), S[key]);
+      if(document.activeElement!==$(hex)){ $(hex).value=S[key].toUpperCase(); $(hex).removeAttribute('aria-invalid'); }
+      $(pick).value=S[key].toLowerCase();
+    }
+    save(); render();
+  }
+  window.addEventListener('resize',render);
+
+  // ---------- Download ----------
+  // Am iPad: Teilen-Menü (direkt an Goodnotes oder „In Dateien sichern“), sonst normaler Download.
+  const dl=$('dl'), dlFile=$('dlFile'), status=$('status');
+  const appleTouch = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  const canShareFiles = (()=>{ try{ return !!(navigator.canShare && navigator.canShare({files:[new File([new Uint8Array([37])],'probe.pdf',{type:'application/pdf'})]})); }catch(e){ return false; } })();
+  const useShare = appleTouch && canShareFiles;
+  if(useShare){ dl.textContent='PDF speichern oder an Goodnotes senden'; dlFile.classList.remove('hidden'); }
+  const pdfBlob = () => new Blob([makePDF()], {type:'application/pdf'});
+  function downloadBlob(name, blob){
+    const url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download=name; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 60000);
+  }
+  function done(msg){ status.textContent=msg; if(UI.speak) speak(msg); }
+  dl.onclick=async()=>{
+    const name=filename(), blob=pdfBlob();
+    if(useShare){
+      try{ await navigator.share({files:[new File([blob], name, {type:'application/pdf'})], title:name}); done('PDF weitergegeben.'); }
+      catch(e){
+        if(e && e.name==='AbortError'){ done('Abgebrochen.'); }
+        else { downloadBlob(name, blob); done('PDF wird heruntergeladen.'); }
+      }
+    } else {
+      downloadBlob(name, blob); done('PDF wird heruntergeladen – du findest es im Download-Ordner.');
+    }
+  };
+  dlFile.onclick=()=>{ downloadBlob(filename(), pdfBlob()); done('PDF wird heruntergeladen.'); };
+
+  applyUI();
+  sync();
+})();
+</script>
+</body>
+</html>

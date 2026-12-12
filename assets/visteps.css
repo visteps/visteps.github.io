@@ -1,0 +1,113 @@
+/* ViSteps – gemeinsames Design
+   Schrift: Atkinson Hyperlegible Next (SIL Open Font License, siehe assets/fonts/OFL.txt)
+   Ansichten: auto | light | dark | contrast (Gelb auf Schwarz) über data-ui am <html>
+   Schriftgröße: data-size="l" | "xl" am <html> */
+
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/atkinson-hyperlegible-next-latin-800-normal.woff2") format("woff2")}
+
+:root{
+  --vs-bg:#F7F5F0; --vs-panel:#FFFFFF; --vs-ink:#0E1F3D; --vs-muted:#44506A; --vs-line:#C9CFDB;
+  --vs-hero:#14315E; --vs-hero-ink:#FFFFFF; --vs-hero-muted:#D3DCEE;
+  --vs-coral:#F2735A; --vs-on-coral:#0E1F3D; --vs-mark:#0E1F3D; --vs-focus:#C25E00;
+  --vs-hero-border:0 solid transparent;
+  --vs-font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-ui="light"]):not([data-ui="contrast"]){
+    --vs-bg:#0B1830; --vs-panel:#13254A; --vs-ink:#F2F4F8; --vs-muted:#BCC7DC; --vs-line:#2E4573;
+    --vs-hero:#1A3B70; --vs-hero-ink:#FFFFFF; --vs-hero-muted:#D3DCEE; --vs-mark:#F2F4F8; --vs-focus:#FFB347;
+    color-scheme:dark;
+  }
+}
+:root[data-ui="dark"]{
+  --vs-bg:#0B1830; --vs-panel:#13254A; --vs-ink:#F2F4F8; --vs-muted:#BCC7DC; --vs-line:#2E4573;
+  --vs-hero:#1A3B70; --vs-hero-ink:#FFFFFF; --vs-hero-muted:#D3DCEE; --vs-mark:#F2F4F8; --vs-focus:#FFB347;
+  color-scheme:dark;
+}
+:root[data-ui="contrast"]{
+  --vs-bg:#000000; --vs-panel:#000000; --vs-ink:#FFE600; --vs-muted:#FFE600; --vs-line:#FFE600;
+  --vs-hero:#000000; --vs-hero-ink:#FFE600; --vs-hero-muted:#FFE600;
+  --vs-coral:#FFE600; --vs-on-coral:#000000; --vs-mark:#FFE600; --vs-focus:#00E5FF;
+  --vs-hero-border:3px solid #FFE600;
+  color-scheme:dark;
+}
+html{font-size:112.5%}
+:root[data-size="l"]{font-size:131.25%}
+:root[data-size="xl"]{font-size:156.25%}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--vs-bg);color:var(--vs-ink);font-family:var(--vs-font);line-height:1.5}
+a{color:inherit;text-underline-offset:.15em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--vs-focus);outline-offset:3px}
+.vs-wrap{max-width:72rem;margin:0 auto;padding-left:max(1.1rem,env(safe-area-inset-left,0px));padding-right:max(1.1rem,env(safe-area-inset-right,0px))}
+.vs-skip{position:absolute;left:-9999px;top:0;background:var(--vs-coral);color:var(--vs-on-coral);padding:.6rem 1rem;font-weight:800;z-index:30}
+.vs-skip:focus{left:0}
+.vs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Kopf */
+.vs-head{border-bottom:2px solid var(--vs-line);background:var(--vs-bg)}
+.vs-head .vs-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 2rem;padding-top:.8rem;padding-bottom:.8rem}
+.vs-brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:800;font-size:1.4rem;letter-spacing:-.01em}
+.vs-brand svg{width:2.2rem;height:2.2rem;flex:0 0 auto}
+.vs-brand .vs-sub{font-weight:700;font-size:1rem;color:var(--vs-muted);border-left:2px solid var(--vs-line);padding-left:.6rem;margin-left:.1rem}
+.vs-mark-ink{fill:var(--vs-mark)} .vs-mark-acc{fill:var(--vs-coral)}
+.vs-nav{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;font-weight:700}
+.vs-nav a[aria-current="page"]{text-decoration-thickness:3px}
+
+/* Ansicht-Leiste */
+.vs-ui{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;font-size:.9rem;padding-bottom:.8rem}
+.vs-ui .grp{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.vs-ui .lbl{font-weight:700;margin-right:.2rem}
+.vs-ui button{appearance:none;min-height:44px;min-width:44px;padding:.3rem .8rem;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;
+  border:2px solid var(--vs-line);background:var(--vs-panel);color:var(--vs-ink)}
+.vs-ui button[aria-checked="true"]{border-color:var(--vs-ink);background:var(--vs-ink);color:var(--vs-bg)}
+.vs-ui button[aria-checked="true"]::before{content:"✓ "}
+
+/* Bausteine */
+.vs-hero{background:var(--vs-hero);color:var(--vs-hero-ink);border-bottom:var(--vs-hero-border)}
+.vs-hero .vs-wrap{display:flex;flex-wrap:wrap;gap:2.4rem;align-items:center;padding-top:2.8rem;padding-bottom:3.2rem}
+.vs-hero h1{margin:0;font-size:2.5rem;line-height:1.12;font-weight:800;letter-spacing:-.015em;max-width:16em;text-wrap:balance}
+.vs-hero .lead{margin:.9rem 0 0;font-size:1.15rem;max-width:32em;color:var(--vs-hero-muted)}
+.vs-badge{display:inline-block;background:var(--vs-coral);color:var(--vs-on-coral);padding:.05em .5em;border-radius:6px;font-weight:800}
+.vs-btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.vs-btn{min-height:52px;display:inline-flex;align-items:center;padding:0 1.4rem;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid currentColor}
+.vs-btn.primary{background:var(--vs-coral);color:var(--vs-on-coral);border-color:var(--vs-coral)}
+h2.vs-h{margin:0;font-size:1.8rem;font-weight:800;line-height:1.2}
+.vs-muted{color:var(--vs-muted)}
+.vs-section{padding-top:3rem}
+.vs-steps{list-style:none;padding:0;margin:1.8rem 0 0;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:flex-start}
+.vs-steps li{flex:1 1 16rem;min-width:0;background:var(--vs-panel);border:2px solid var(--vs-line);border-radius:14px;padding:1.2rem 1.3rem 1.3rem}
+@media (min-width:860px){.vs-steps li:nth-child(2){margin-top:1.5rem}.vs-steps li:nth-child(3){margin-top:3rem}}
+.vs-steps h3{margin:0;font-size:1.2rem;font-weight:800}
+.vs-steps h3 .n{display:inline-block;min-width:1.6em;text-align:center;margin-right:.35em;border-radius:6px;background:var(--vs-coral);color:var(--vs-on-coral)}
+.vs-steps p{margin:.5rem 0 0;color:var(--vs-muted)}
+.vs-bars{display:flex;align-items:flex-end;gap:.25rem;margin-bottom:.8rem}
+.vs-bars span{width:.7rem;border-radius:3px;border:1px solid var(--vs-ink)}
+.vs-bars span:nth-child(1){height:.95rem}.vs-bars span:nth-child(2){height:1.4rem}.vs-bars span:nth-child(3){height:1.85rem}
+.vs-bars span.on{background:var(--vs-coral)}
+.vs-cards{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.4rem}
+.vs-card{flex:1 1 18rem;min-width:0;border-radius:14px;padding:1.4rem;background:var(--vs-panel);border:2px dashed var(--vs-ink)}
+.vs-card.live{background:var(--vs-hero);color:var(--vs-hero-ink);border:var(--vs-hero-border)}
+.vs-card.live p.d{color:var(--vs-hero-muted)}
+.vs-card h3{margin:.6rem 0 0;font-size:1.4rem;font-weight:800}
+.vs-card p{margin:.4rem 0 0}
+.vs-card .status{margin:0;font-weight:700}
+.vs-prose{max-width:46rem;padding-top:2rem;padding-bottom:2rem}
+.vs-prose h1{font-size:2rem;line-height:1.2;margin:0 0 1rem}
+.vs-prose h2{font-size:1.3rem;margin:2rem 0 .4rem}
+.vs-prose p,.vs-prose li{max-width:65ch}
+.vs-note{border:2px solid var(--vs-coral);border-radius:12px;padding:.8rem 1rem;background:var(--vs-panel)}
+
+/* Fuß */
+.vs-foot{margin-top:3rem;border-top:2px solid var(--vs-line)}
+.vs-foot .vs-wrap{display:flex;flex-wrap:wrap;gap:1.2rem 3rem;justify-content:space-between;padding-top:1.8rem;padding-bottom:2.4rem}
+.vs-foot p{margin:0}
+.vs-foot .t{font-weight:800}
+.vs-foot nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-weight:700}
+
+@media (forced-colors: active){.vs-ui button[aria-checked="true"]{border:4px solid Highlight}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}

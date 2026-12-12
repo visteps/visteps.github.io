@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barrierefreiheit – ViSteps</title>
+<meta name="description" content="Barrierefreiheit von ViSteps.">
+<meta name="author" content="Barbara Remer">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<link rel="stylesheet" href="assets/visteps.css">
+<script src="assets/visteps.js"></script>
+</head>
+<body>
+<a class="vs-skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="vs-head">
+  <div class="vs-wrap">
+    <a class="vs-brand" href="./"><svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect class="vs-mark-ink" x="2" y="28" width="12" height="14" rx="2"/><rect class="vs-mark-ink" x="16" y="17" width="12" height="25" rx="2"/><rect class="vs-mark-acc" x="30" y="4" width="12" height="38" rx="2"/></svg><span>ViSteps</span></a>
+    <nav class="vs-nav" aria-label="Hauptnavigation">
+      <a href="vipages/">ViPages</a>
+      <a href="./#werkzeuge">Werkzeuge</a>
+      <a href="./#ueber">Über ViSteps</a>
+    </nav>
+  </div>
+  <div class="vs-wrap vs-ui" role="group" aria-label="Darstellung dieser Seite">
+    <div class="grp"><span class="lbl" id="vsThemeLbl">Ansicht</span>
+      <div class="grp seg" id="vsTheme" role="radiogroup" aria-labelledby="vsThemeLbl">
+        <button type="button" role="radio" data-v="auto">Automatisch</button>
+        <button type="button" role="radio" data-v="light">Hell</button>
+        <button type="button" role="radio" data-v="dark">Dunkel</button>
+        <button type="button" role="radio" data-v="contrast">Gelb auf Schwarz</button>
+      </div></div>
+    <div class="grp"><span class="lbl" id="vsSizeLbl">Schrift</span>
+      <div class="grp seg" id="vsSize" role="radiogroup" aria-labelledby="vsSizeLbl">
+        <button type="button" role="radio" data-v="m">Normal</button>
+        <button type="button" role="radio" data-v="l">Groß</button>
+        <button type="button" role="radio" data-v="xl">Sehr groß</button>
+      </div></div>
+  </div>
+</header>
+<main id="inhalt" class="vs-wrap vs-prose">
+<h1>Erklärung zur Barrierefreiheit</h1>
+<p>ViSteps richtet sich an Menschen mit Sehbeeinträchtigung. Die Seiten sollen deshalb so barrierefrei wie möglich sein. Orientierung geben die Web Content Accessibility Guidelines (WCAG) 2.2, Stufe AA.</p>
+<h2>Was wir tun</h2>
+<ul>
+<li>Gut lesbare Schrift (Atkinson Hyperlegible Next), drei Schriftgrößen und drei Ansichten: Hell, Dunkel und Gelb auf Schwarz. Die Einstellung des Geräts wird übernommen.</li>
+<li>Bedienung mit Tastatur, VoiceOver, Sprachsteuerung und Zoom bis 400 %.</li>
+<li>Große Schaltflächen (mindestens 44 × 44 Pixel) und deutlich sichtbarer Fokus.</li>
+<li>In ViPages: Kontrastprüfung der Vorlage, Beschreibung der Vorschau als Text und Vorlesefunktion.</li>
+</ul>
+<h2>Stand der Prüfung</h2>
+<p>Die Seiten befinden sich in der Testphase und wurden bisher nur selbst geprüft. Eine Prüfung mit Nutzer*innen mit Sehbeeinträchtigung ist geplant.</p>
+<h2>Barriere gefunden?</h2>
+<p>Bitte melde dich über die Kontaktangaben im <a href="impressum.html#kontakt">Impressum</a>. Jede Rückmeldung hilft.</p>
+<p class="vs-muted">Stand: Dezember 2026</p>
+</main>
+<footer class="vs-foot" id="ueber">
+  <div class="vs-wrap">
+    <div style="flex:1 1 24rem;min-width:0">
+      <p class="t">ViSteps – Werkzeuge und Fortbildung rund ums Sehen</p>
+      <p class="vs-muted">Von Barbara Remer. Inhalte unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a>, Programmcode unter <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>. <a href="https://github.com/visteps/visteps.github.io">Quellcode auf GitHub</a>. Version 0.9 (Testphase).</p>
+    </div>
+    <nav aria-label="Rechtliches und Kontakt">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="barrierefreiheit.html">Barrierefreiheit</a>
+      <a href="impressum.html#kontakt">Feedback geben</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
