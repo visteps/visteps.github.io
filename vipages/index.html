@@ -973,20 +973,49 @@
   }
 
   const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
-  let voices=[];
+  // Safari (iPad, iPhone, Mac): keine Stimme fest einstellen, nur die Sprache – sonst wird u. U. eine nicht geladene Stimme gewählt und es bleibt still.
+  const appleWebKit = /Apple/.test(navigator.vendor||'');
+  let voices=[], queue=[], speakGen=0, unlocked=false;
   const loadVoices = () => { try{ voices = synth.getVoices().filter(v=>/^de/i.test(v.lang)); }catch(e){ voices=[]; } };
-  if(synth){ loadVoices(); try{ synth.addEventListener('voiceschanged', loadVoices); }catch(e){} }
+  if(synth){
+    loadVoices(); try{ synth.addEventListener('voiceschanged', loadVoices); }catch(e){}
+    // iPad/iPhone geben die Sprachausgabe erst nach einer Berührung frei: beim ersten Tippen still „anwerfen“.
+    const unlock = () => {
+      if(unlocked) return; unlocked=true;
+      try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; u.lang='de-DE'; synth.speak(u); }catch(e){}
+    };
+    ['touchend','pointerup','keydown','click'].forEach(ev=>document.addEventListener(ev, unlock, {capture:true}));
+  }
+  function utter(text){
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='de-DE'; u.rate=+UI.rate||1;
+    if(!appleWebKit){
+      const v = voices.find(v=>v.lang==='de-DE' && v.localService) || voices.find(v=>v.lang==='de-DE');
+      if(v) u.voice=v;
+    }
+    return u;
+  }
   function speak(text){
     if(!synth || !text) return;
     try{
-      synth.cancel();
-      const u=new SpeechSynthesisUtterance(forSpeech(text));
-      u.lang='de-DE'; u.rate=+UI.rate||1;
-      const v = voices.find(v=>v.lang==='de-DE' && v.localService) || voices.find(v=>v.lang==='de-DE') || voices[0];
-      if(v) u.voice=v;
-      synth.speak(u);
+      const gen=++speakGen;
+      // in Sätze teilen: lange Texte brechen in manchen Browsern sonst nach einigen Sekunden ab
+      queue = forSpeech(text).replace(/([^\d\s.]{2}[.!?])\s+/g,'$1\u0001').split('\u0001').map(t=>t.trim()).filter(Boolean); // nicht nach „2.“ oder „z.“ trennen
+      const next = () => {
+        if(gen!==speakGen || !queue.length) return;
+        const u=utter(queue.shift());
+        u.onend = next; u.onerror = next;
+        window.__vpUtter = u; // Referenz halten, sonst bricht Chrome die Ausgabe teils ab
+        synth.speak(u);
+      };
+      const busy = synth.speaking || synth.pending;
+      if(busy) synth.cancel();
+      if(synth.paused) synth.resume();
+      // nach cancel() kurz warten: Safari verschluckt sonst den nächsten Satz
+      if(busy) setTimeout(next, 120); else next();
     }catch(e){}
   }
+  function stopSpeech(){ speakGen++; queue=[]; try{ synth && synth.cancel(); }catch(e){} }
   let speakTimer=null;
   function changed(key){
     if(!UI.speak) return;
@@ -1087,7 +1116,7 @@
   // Vorlesen
   if(!synth){ $('speechOn').classList.add('hidden'); $('speechOff').classList.remove('hidden'); }
   $('readAll').addEventListener('click', readAll);
-  $('readStop').addEventListener('click', ()=>{ try{ synth && synth.cancel(); }catch(e){} });
+  $('readStop').addEventListener('click', stopSpeech);
   $('speakChanges').addEventListener('change', e=>{ UI.speak=e.target.checked; saveUI(); if(UI.speak) speak('Änderungen werden angesagt.'); });
   $('rate').addEventListener('change', e=>{ UI.rate=+e.target.value; saveUI(); speak('So schnell spreche ich jetzt.'); });
 
