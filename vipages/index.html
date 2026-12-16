@@ -19,7 +19,7 @@
   "WebApplication"
  ],
  "name": "ViPages – Papiervorlagen für Goodnotes",
- "description": "Werkzeug im Browser: Papiervorlagen (kariert, liniert, gepunktet, Millimeterpapier) für sehbeeinträchtigte Schüler*innen in Farbe, Kontrast und Strichstärke anpassen und als PDF für Goodnotes speichern.",
+ "description": "Werkzeug im Browser: Papiervorlagen (kariert, liniert, gepunktet, Millimeterpapier, Notenpapier) für sehbeeinträchtigte Schüler*innen in Farbe, Kontrast und Strichstärke anpassen und als PDF für Goodnotes speichern.",
  "url": "https://visteps.github.io/vipages/",
  "inLanguage": "de",
  "isAccessibleForFree": true,
@@ -238,6 +238,7 @@
   .minipage{line-height:0;box-shadow:0 1px 6px var(--shadow);outline:1px solid var(--page-border)}
   .minipage svg{display:block}
   .minilbl{font-size:.85rem;color:var(--muted);font-weight:700}
+  h3.gn{font-size:1rem;margin:.9rem 0 .2rem}
   .desc .codes{display:block;margin-top:.35rem;color:var(--muted);font-size:.92rem}
   details .meters{margin-top:.6rem}
   .vs-foot .vs-muted{color:var(--muted)}
@@ -336,8 +337,7 @@
 
     <fieldset>
       <legend><h2 id="hSchema">Farbschema</h2></legend>
-      <div id="presets" aria-describedby="presetHint"></div>
-      <p class="hint" id="presetHint"></p>
+      <div id="presets"></div>
       <details>
         <summary>Farben einzeln anpassen</summary>
       <div class="colorrow">
@@ -538,10 +538,19 @@
 
     <details>
       <summary>So kommt die Vorlage in Goodnotes</summary>
+      <h3 class="gn">Schnell: direkt als Notizbuch</h3>
       <ol>
-        <li>„PDF speichern“ antippen. Am iPad öffnet sich das Teilen-Menü: dort Goodnotes wählen oder „In Dateien sichern“. Am Computer landet das PDF im Download-Ordner.</li>
-        <li>In Goodnotes beim Anlegen eines Notizbuchs (oder über „Papiervorlage ändern“) die Vorlagen-Auswahl öffnen und das PDF über „Importieren“ als eigene Vorlage hinzufügen.</li>
-        <li>Neue Seiten im Notizbuch übernehmen dann automatisch diese Vorlage.</li>
+        <li>„PDF speichern oder an Goodnotes senden“ antippen und im Teilen-Menü <b>Goodnotes</b> wählen. Goodnotes öffnet die Vorlage als neues Dokument.</li>
+        <li>Weitere Seiten: Auf der letzten Seite einfach weiterblättern. Die neue Seite bekommt dasselbe Papier.</li>
+      </ol>
+      <h3 class="gn">Dauerhaft: als Vorlage unter „ViPages“</h3>
+      <ol>
+        <li>„PDF speichern“ antippen und im Teilen-Menü <b>In Dateien sichern</b> wählen. Am Computer landet das PDF im Download-Ordner.</li>
+        <li>In Goodnotes in der Bibliothek oben rechts das Menü öffnen und <b>Notizbuchvorlagen verwalten</b> wählen.</li>
+        <li><b>Papier</b> antippen. Größe und Ausrichtung so wählen wie hier in ViPages (zum Beispiel quer).</li>
+        <li>Nur beim ersten Mal: <b>Bearbeiten</b> antippen, ganz nach unten scrollen, <b>Neue Gruppe erstellen</b> und „ViPages“ nennen.</li>
+        <li>In der Gruppe „ViPages“ ganz nach unten scrollen: <b>Importieren</b> → <b>Aus Dateien</b> → das PDF wählen.</li>
+        <li>Fertig. Die Vorlage steht jetzt unter „ViPages“, wenn du ein neues Notizbuch anlegst oder eine Seite hinzufügst.</li>
       </ol>
       <p class="hint">Tipp: Bei dunklem Hintergrund in Goodnotes eine helle Stiftfarbe wählen. Die Stiftfarbe hier dient nur zur Probe – sie wird nicht ins PDF geschrieben.</p>
     </details>
@@ -588,25 +597,20 @@
   };
   const PRESETS = [
     {group:'hell', id:'sw-weiss',  name:'Schwarz auf Weiß',      bg:'#FFFFFF', fg:'#000000', ac:'#000000', pen:'#1F3FBF'},
-    {group:'dunkel', id:'weiss-sw',  name:'Weiß auf Schwarz',      bg:'#000000', fg:'#FFFFFF', ac:'#FFFFFF', pen:'#66CCFF'},
+    {group:'hell', id:'blau-weiss',name:'Blau auf Weiß',         bg:'#FFFFFF', fg:'#1F3FBF', ac:'#0B1F7A', pen:'#000000'},
     {group:'hell', id:'sw-gelb',   name:'Schwarz auf Gelb',      bg:'#FFE94D', fg:'#000000', ac:'#000000', pen:'#0B1F7A'},
+    {group:'hell', id:'creme',     name:'Braun auf Creme',       bg:'#FFF6DC', fg:'#6B4E00', ac:'#3D2C00', pen:'#000000'},
+    {group:'dunkel', id:'weiss-sw',  name:'Weiß auf Schwarz',      bg:'#000000', fg:'#FFFFFF', ac:'#FFFFFF', pen:'#66CCFF'},
     {group:'dunkel', id:'gelb-sw',   name:'Gelb auf Schwarz',      bg:'#000000', fg:'#FFE600', ac:'#FFE600', pen:'#FFFFFF'},
     {group:'dunkel', id:'weiss-blau',name:'Weiß auf Dunkelblau',   bg:'#0B1E3F', fg:'#FFFFFF', ac:'#FFE600', pen:'#FFE600'},
-    {group:'hell', id:'creme',     name:'Braun auf Creme',       bg:'#FFF6DC', fg:'#6B4E00', ac:'#3D2C00', pen:'#000000'},
-    // klassische Millimeterpapier-Farben – nur bei Millimeterpapier sichtbar
-    {group:'mm', id:'mm-orange', name:'Orange auf Weiß (klassisch)', papers:['mm'], bg:'#FFFFFF', fg:'#F08A24', ac:'#C25A00', pen:'#000000'},
-    {group:'mm', id:'mm-gruen',  name:'Grün auf Weiß',          papers:['mm'], bg:'#FFFFFF', fg:'#3FA46A', ac:'#1E6B3E', pen:'#000000'},
-    {group:'mm', id:'mm-blau',   name:'Blau auf Weiß (hell)',   papers:['mm'], bg:'#FFFFFF', fg:'#4A90D9', ac:'#1F5FA8', pen:'#000000'},
-    {group:'mm', id:'mm-sepia',  name:'Sepia auf Chamois',      papers:['mm'], bg:'#FBF3DF', fg:'#B98A4E', ac:'#7A5320', pen:'#000000'}
+    {group:'dunkel', id:'gelb-blau', name:'Gelb auf Dunkelblau',   bg:'#0B1E3F', fg:'#FFE600', ac:'#FFFFFF', pen:'#FFFFFF'}
   ];
   const COLORS = [
     ['Weiß','#FFFFFF'],['Creme','#FFF6DC'],['Zitronengelb','#FFE94D'],['Signalgelb','#FFE600'],['Orange','#FF8C00'],
     ['Rot','#D00000'],['Hellgrün','#7CFF6B'],['Grün','#00873C'],['Hellblau','#66CCFF'],['Blau','#0047FF'],
     ['Royalblau','#1F3FBF'],['Dunkelblau','#0026A3'],['Marineblau','#0B1F7A'],['Nachtblau','#0B1E3F'],
     ['Braun','#6B4E00'],['Dunkelbraun','#3D2C00'],['Hellgrau','#CFCFCF'],['Grau','#8E949A'],['Mittelgrau','#8A8A8A'],
-    ['Dunkelgrau','#4A4F55'],['Anthrazit','#1E1E1E'],['Schwarz','#000000'],
-    ['Millimeter-Orange','#F08A24'],['Dunkelorange','#C25A00'],['Millimeter-Grün','#3FA46A'],['Dunkelgrün','#1E6B3E'],
-    ['Millimeter-Blau','#4A90D9'],['Stahlblau','#1F5FA8'],['Chamois','#FBF3DF'],['Sepia','#B98A4E'],['Dunkelsepia','#7A5320']
+    ['Dunkelgrau','#4A4F55'],['Anthrazit','#1E1E1E'],['Schwarz','#000000']
   ];
   const DEFAULTS = {type:'grid5', spacing:12, preset:'sw-weiss', bg:'#FFFFFF', fg:'#000000', ac:'#000000', pen:'#1F3FBF',
     width:0.4, accentEvery:2, accentWidth:0.9, format:'ipad11sp', mTop:15, mSide:8, frame:true,
@@ -723,6 +727,7 @@
   ];
   const PAPER = id => PAPERS.find(p=>p.id===id) || PAPERS[0];
   if(!PAPERS.some(p=>p.id===S.type)) S.type = DEFAULTS.type;
+  if(S.preset && !PRESETS.some(p=>p.id===S.preset)) S.preset = ''; // z. B. entfernte Millimeterpapier-Schemata: Farben bleiben als eigene Farben
 
   // ---------- Geometrie (mm, Ursprung oben links) ----------
   function geometry(){
@@ -998,7 +1003,7 @@
 
   // ---------- UI aufbauen ----------
   const presetsEl=$('presets');
-  const PGROUPS = [{id:'hell', label:'Heller Hintergrund'}, {id:'dunkel', label:'Dunkler Hintergrund'}, {id:'mm', label:'Klassische Millimeterpapier-Farben'}];
+  const PGROUPS = [{id:'hell', label:'Heller Hintergrund'}, {id:'dunkel', label:'Dunkler Hintergrund'}];
   const groupEls = {};
   PGROUPS.forEach(gr=>{
     const wrap=document.createElement('div'); wrap.className='pgroup'; wrap.dataset.group=gr.id;
@@ -1091,7 +1096,6 @@
     });
     presetsEl.querySelectorAll('.pgroup').forEach(gr=> gr.classList.toggle('hidden', !gr.querySelector('.preset:not(.hidden)')));
     setChecked(presetsEl, b=>b.dataset.id===S.preset);
-    $('presetHint').textContent = S.type==='mm' ? 'Die klassischen Millimeterpapier-Farben stehen ganz unten. Sie haben weniger Kontrast – bei Sehbeeinträchtigung die Linien kräftiger stellen oder ein kontrastreiches Schema wählen.' : '';
     $('spacingBox').classList.toggle('hidden',!has('spacing'));
     $('dotStepBox').classList.toggle('hidden',!has('dotStep'));
     $('dotSizeBox').classList.toggle('hidden',!has('dotSize'));
