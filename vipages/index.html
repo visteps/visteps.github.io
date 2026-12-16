@@ -979,12 +979,6 @@
   const loadVoices = () => { try{ voices = synth.getVoices().filter(v=>/^de/i.test(v.lang)); }catch(e){ voices=[]; } };
   if(synth){
     loadVoices(); try{ synth.addEventListener('voiceschanged', loadVoices); }catch(e){}
-    // iPad/iPhone geben die Sprachausgabe erst nach einer Berührung frei: beim ersten Tippen still „anwerfen“.
-    const unlock = () => {
-      if(unlocked) return; unlocked=true;
-      try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; u.lang='de-DE'; synth.speak(u); }catch(e){}
-    };
-    ['touchend','pointerup','keydown','click'].forEach(ev=>document.addEventListener(ev, unlock, {capture:true}));
   }
   function utter(text){
     const u=new SpeechSynthesisUtterance(text);
