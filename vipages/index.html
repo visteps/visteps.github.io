@@ -226,6 +226,18 @@
     padding:.7rem 1.1rem;border-radius:12px;cursor:pointer;min-height:52px}
   .vs-foot{color:var(--ink)}
   .colorrow .fl{font-weight:700}
+  .pgroup{margin-bottom:.7rem}
+  .pglabel{font-size:.95rem;margin:.2rem 0 .35rem;font-weight:700;color:var(--muted)}
+  .panel details{margin:.6rem 0 0}
+  .panel details[open]{padding-bottom:.8rem}
+  .resetrow{border-top:1px solid var(--line);padding:1rem 0 .8rem;margin-top:.4rem}
+  .resetrow .hint{margin-top:.4rem}
+  .mini{display:none}
+  .mini.on{display:flex;gap:.6rem;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:6;
+    background:var(--panel);border-bottom:2px solid var(--line);padding:.5rem 0;margin:-.4rem 0 1rem}
+  .minipage{line-height:0;box-shadow:0 1px 6px var(--shadow);outline:1px solid var(--page-border)}
+  .minipage svg{display:block}
+  .minilbl{font-size:.85rem;color:var(--muted);font-weight:700}
   .desc .codes{display:block;margin-top:.35rem;color:var(--muted);font-size:.92rem}
   details .meters{margin-top:.6rem}
   .vs-foot .vs-muted{color:var(--muted)}
@@ -268,6 +280,11 @@
 <main class="wrap" id="inhalt">
   <section class="panel" aria-labelledby="hEinst">
     <h2 class="sr" id="hEinst">Einstellungen</h2>
+    <div class="mini" id="mini" aria-hidden="true">
+      <div class="minipage" id="miniFull"></div>
+      <div class="minipage" id="miniDetail"></div>
+      <span class="minilbl">Vorschau</span>
+    </div>
 
     <fieldset>
       <legend><h2 id="hLin">Papiersorte</h2></legend>
@@ -319,12 +336,10 @@
 
     <fieldset>
       <legend><h2 id="hSchema">Farbschema</h2></legend>
-      <div class="presets" id="presets" role="radiogroup" aria-labelledby="hSchema" aria-describedby="presetHint"></div>
+      <div id="presets" aria-describedby="presetHint"></div>
       <p class="hint" id="presetHint"></p>
-    </fieldset>
-
-    <fieldset>
-      <legend><h2>Eigene Farben</h2></legend>
+      <details>
+        <summary>Farben einzeln anpassen</summary>
       <div class="colorrow">
         <label for="cBg">Hintergrund</label>
         <select id="cBg" data-key="bg"></select>
@@ -360,6 +375,7 @@
         </div>
         <p class="err" id="hexErr" role="alert"></p>
       </details>
+      </details>
       <details>
         <summary>Stiftfarbe ausprobieren</summary>
         <p class="hint">Nur für die Vorschau, die Stiftfarbe kommt nicht ins PDF. So siehst du vorher, ob sich deine Schrift gut von Linien und Hintergrund abhebt.</p>
@@ -377,6 +393,7 @@
       </div>
       </details>
     </fieldset>
+
 
     <fieldset>
       <legend><h2>Strichstärke</h2></legend>
@@ -429,7 +446,9 @@
           <option value="a4l">DIN A4 – quer</option>
         </optgroup>
       </select>
-      <p class="hint" id="formatHint">Bei den iPad-Formaten entspricht 1 mm auf der Vorlage etwa 1 mm auf dem Display, wenn die Seite bildschirmfüllend angezeigt wird. Welches iPad es ist, steht unter Einstellungen → Allgemein → Info → Modellname.</p>
+      <p class="hint" id="formatHint">Am iPad ist 1 mm auf der Vorlage etwa 1 mm auf dem Bildschirm. Dein Modell steht unter Einstellungen → Allgemein → Info.</p>
+      <details>
+        <summary>Ränder und Rahmen</summary>
       <label class="check"><input type="checkbox" id="bleed" aria-describedby="bleedHint"> Randlos – Papier bis an die Seitenkante</label>
       <p class="hint" id="bleedHint">Ohne Kopfbereich, Seitenränder und Rahmen. Ein Korrekturrand bleibt möglich.</p>
       <div id="pageMarginsBox">
@@ -463,7 +482,13 @@
           </div>
         </div>
       </div>
+      </details>
     </fieldset>
+
+    <div class="resetrow">
+      <button type="button" class="ghost" id="reset">Alles zurücksetzen</button>
+      <p class="hint">Stellt alle Einstellungen der Vorlage wieder auf den Anfang.</p>
+    </div>
   </section>
 
   <section class="stage" id="vorschau" aria-labelledby="hVorschau" tabindex="-1">
@@ -488,10 +513,9 @@
       <button class="ghost hidden" id="dlFile" type="button">Nur herunterladen</button>
       <span class="status" id="status" role="status"></span>
     </div>
-    <p class="fname" id="fname"></p>
 
-    <div class="speech" role="group" aria-labelledby="hSpeech">
-      <h2 class="h2" id="hSpeech">Vorlesen</h2>
+    <details class="speech">
+      <summary id="hSpeech">Vorlesen</summary>
       <div id="speechOn">
         <div class="actions">
           <button class="btn" type="button" id="readAll">Einstellungen vorlesen</button>
@@ -510,7 +534,7 @@
         <p class="hint">Liest mit der deutschen Stimme des Geräts vor, auch ohne Internet. Wenn VoiceOver eingeschaltet ist, wird das nicht gebraucht.</p>
       </div>
       <p class="hint hidden" id="speechOff">Vorlesen wird von diesem Browser nicht unterstützt. VoiceOver oder „Auswahl sprechen“ des Geräts funktionieren weiterhin.</p>
-    </div>
+    </details>
 
     <details>
       <summary>So kommt die Vorlage in Goodnotes</summary>
@@ -527,8 +551,8 @@
       <ul>
         <li><b>VoiceOver:</b> Mit dem Rotor auf „Überschriften“ stellen und von Bereich zu Bereich springen. Schieberegler mit einem Finger nach oben oder unten wischen. Die Vorschau wird als Text beschrieben.</li>
         <li><b>Sprachsteuerung</b> (Einstellungen → Bedienungshilfen → Sprachsteuerung): Knöpfe beim Namen nennen, z. B. „Tippe Weiß auf Schwarz“, „Tippe Linien dicker“, „Tippe Gepunktet“, „Tippe Kariert 10 mm“ oder „Tippe PDF speichern“. „Zeige Namen“ oder „Zeige Nummern“ blendet alle Bedienelemente ein.</li>
-        <li><b>Diktat:</b> In die Farbcode-Felder kann mit der Mikrofon-Taste der Tastatur diktiert werden.</li>
-        <li><b>Zoom:</b> Mit „Schrift: Sehr groß“ wird die Seite einspaltig, die Vorschau steht dann unter den Einstellungen.</li>
+        <li><b>Diktat:</b> In die Farbcode-Felder (unter „Farben einzeln anpassen“ → „Genaue Farbe per Farbcode“) kann mit der Mikrofon-Taste der Tastatur diktiert werden.</li>
+        <li><b>Zoom:</b> Mit „Schrift: Sehr groß“ wird die Seite einspaltig. Eine kleine Vorschau bleibt dann beim Scrollen oben stehen, die große steht unter den Einstellungen.</li>
       </ul>
     </details>
   </section>
@@ -563,20 +587,17 @@
     a4l:{w:297,h:210,slug:'A4-quer', name:'DIN A4, quer'}
   };
   const PRESETS = [
-    {id:'sw-weiss',  name:'Schwarz auf Weiß',      bg:'#FFFFFF', fg:'#000000', ac:'#000000', pen:'#1F3FBF'},
-    {id:'weiss-sw',  name:'Weiß auf Schwarz',      bg:'#000000', fg:'#FFFFFF', ac:'#FFFFFF', pen:'#66CCFF'},
-    {id:'sw-gelb',   name:'Schwarz auf Gelb',      bg:'#FFE94D', fg:'#000000', ac:'#000000', pen:'#0B1F7A'},
-    {id:'gelb-sw',   name:'Gelb auf Schwarz',      bg:'#000000', fg:'#FFE600', ac:'#FFE600', pen:'#FFFFFF'},
-    {id:'weiss-blau',name:'Weiß auf Dunkelblau',   bg:'#0B1E3F', fg:'#FFFFFF', ac:'#FFE600', pen:'#FFE600'},
-    {id:'blau-weiss',name:'Blau auf Weiß',         bg:'#FFFFFF', fg:'#0047FF', ac:'#0026A3', pen:'#000000'},
-    {id:'creme',     name:'Braun auf Creme',       bg:'#FFF6DC', fg:'#6B4E00', ac:'#3D2C00', pen:'#000000'},
-    {id:'dezent',    name:'Grau auf Weiß (dezent)',bg:'#FFFFFF', fg:'#8E949A', ac:'#4A4F55', pen:'#000000'},
-    {id:'dunkel',    name:'Grau auf Anthrazit',    bg:'#1E1E1E', fg:'#8A8A8A', ac:'#CFCFCF', pen:'#FFFFFF'},
+    {group:'hell', id:'sw-weiss',  name:'Schwarz auf Weiß',      bg:'#FFFFFF', fg:'#000000', ac:'#000000', pen:'#1F3FBF'},
+    {group:'dunkel', id:'weiss-sw',  name:'Weiß auf Schwarz',      bg:'#000000', fg:'#FFFFFF', ac:'#FFFFFF', pen:'#66CCFF'},
+    {group:'hell', id:'sw-gelb',   name:'Schwarz auf Gelb',      bg:'#FFE94D', fg:'#000000', ac:'#000000', pen:'#0B1F7A'},
+    {group:'dunkel', id:'gelb-sw',   name:'Gelb auf Schwarz',      bg:'#000000', fg:'#FFE600', ac:'#FFE600', pen:'#FFFFFF'},
+    {group:'dunkel', id:'weiss-blau',name:'Weiß auf Dunkelblau',   bg:'#0B1E3F', fg:'#FFFFFF', ac:'#FFE600', pen:'#FFE600'},
+    {group:'hell', id:'creme',     name:'Braun auf Creme',       bg:'#FFF6DC', fg:'#6B4E00', ac:'#3D2C00', pen:'#000000'},
     // klassische Millimeterpapier-Farben – nur bei Millimeterpapier sichtbar
-    {id:'mm-orange', name:'Orange auf Weiß (klassisch)', papers:['mm'], bg:'#FFFFFF', fg:'#F08A24', ac:'#C25A00', pen:'#000000'},
-    {id:'mm-gruen',  name:'Grün auf Weiß',          papers:['mm'], bg:'#FFFFFF', fg:'#3FA46A', ac:'#1E6B3E', pen:'#000000'},
-    {id:'mm-blau',   name:'Blau auf Weiß (hell)',   papers:['mm'], bg:'#FFFFFF', fg:'#4A90D9', ac:'#1F5FA8', pen:'#000000'},
-    {id:'mm-sepia',  name:'Sepia auf Chamois',      papers:['mm'], bg:'#FBF3DF', fg:'#B98A4E', ac:'#7A5320', pen:'#000000'}
+    {group:'mm', id:'mm-orange', name:'Orange auf Weiß (klassisch)', papers:['mm'], bg:'#FFFFFF', fg:'#F08A24', ac:'#C25A00', pen:'#000000'},
+    {group:'mm', id:'mm-gruen',  name:'Grün auf Weiß',          papers:['mm'], bg:'#FFFFFF', fg:'#3FA46A', ac:'#1E6B3E', pen:'#000000'},
+    {group:'mm', id:'mm-blau',   name:'Blau auf Weiß (hell)',   papers:['mm'], bg:'#FFFFFF', fg:'#4A90D9', ac:'#1F5FA8', pen:'#000000'},
+    {group:'mm', id:'mm-sepia',  name:'Sepia auf Chamois',      papers:['mm'], bg:'#FBF3DF', fg:'#B98A4E', ac:'#7A5320', pen:'#000000'}
   ];
   const COLORS = [
     ['Weiß','#FFFFFF'],['Creme','#FFF6DC'],['Zitronengelb','#FFE94D'],['Signalgelb','#FFE600'],['Orange','#FF8C00'],
@@ -810,6 +831,14 @@
     const fullW = Math.min(avail*0.58, 380*g.W/Math.max(g.W,g.H)*1.25);
     $('pageFull').innerHTML = svg(g,[0,0,g.W,g.H], Math.round(fullW), true);
     $('pageDetail').innerHTML = svg(g,[Math.max(0,g.area.x-4), Math.max(0,g.area.y-4), 70, 55], Math.round(Math.min(avail*0.38, 240)), true);
+    // kleine Vorschau oben, nur wenn Einstellungen und Vorschau untereinander stehen
+    const single = Math.abs(document.querySelector('.stage').getBoundingClientRect().left - document.querySelector('.panel').getBoundingClientRect().left) < 20;
+    $('mini').classList.toggle('on', single);
+    if(single){
+      const mh = 96;
+      $('miniFull').innerHTML = svg(g,[0,0,g.W,g.H], Math.round(mh*g.W/g.H), true);
+      $('miniDetail').innerHTML = svg(g,[Math.max(0,g.area.x-4), Math.max(0,g.area.y-4), 70, 55], Math.round(mh*70/55), true);
+    }
     $('descText').textContent = describe();
     $('codesText').textContent = `Farbcodes für die Akte: Hintergrund ${S.bg.toUpperCase()}, Linien ${S.fg.toUpperCase()}, kräftige Linien und Rand ${S.ac.toUpperCase()}`;
 
@@ -818,7 +847,6 @@
     $('crLines').textContent=fmt(r1,1)+' : 1'; $('crLinesTag').innerHTML=tag(C.c1);
     $('crPen').textContent=fmt(r2,1)+' : 1';   $('crPenTag').innerHTML=tag(C.c2);
     $('crPenLines').textContent=fmt(r3,1)+' : 1'; $('crPenLinesTag').innerHTML=tag(C.c3);
-    $('fname').textContent = filename();
 
     lastNote='';
     if(prevCats){
@@ -970,11 +998,18 @@
 
   // ---------- UI aufbauen ----------
   const presetsEl=$('presets');
+  const PGROUPS = [{id:'hell', label:'Heller Hintergrund'}, {id:'dunkel', label:'Dunkler Hintergrund'}, {id:'mm', label:'Klassische Millimeterpapier-Farben'}];
+  const groupEls = {};
+  PGROUPS.forEach(gr=>{
+    const wrap=document.createElement('div'); wrap.className='pgroup'; wrap.dataset.group=gr.id;
+    wrap.innerHTML=`<h3 class="pglabel" id="pg-${gr.id}">${gr.label}</h3><div class="presets" role="radiogroup" aria-labelledby="hSchema pg-${gr.id}"></div>`;
+    presetsEl.appendChild(wrap); groupEls[gr.id]=wrap.querySelector('.presets');
+  });
   PRESETS.forEach(p=>{
     const b=document.createElement('button'); b.type='button'; b.className='preset'; b.dataset.id=p.id; b.setAttribute('role','radio');
     b.innerHTML=`<span class="swatch" aria-hidden="true" style="background:${p.bg}"><i style="top:9px;background:${p.fg}"></i><i style="top:21px;background:${p.ac}"></i></span><span class="pname">${p.name}</span>`;
     b.onclick=()=>{ Object.assign(S,{preset:p.id,bg:p.bg,fg:p.fg,ac:p.ac,pen:p.pen}); sync(); changed('preset'); };
-    presetsEl.appendChild(b);
+    groupEls[p.group].appendChild(b);
   });
   radioKeys(presetsEl);
 
@@ -1054,8 +1089,9 @@
       const pr=PRESETS.find(p=>p.id===b.dataset.id);
       b.classList.toggle('hidden', !!pr.papers && !pr.papers.includes(S.type));
     });
+    presetsEl.querySelectorAll('.pgroup').forEach(gr=> gr.classList.toggle('hidden', !gr.querySelector('.preset:not(.hidden)')));
     setChecked(presetsEl, b=>b.dataset.id===S.preset);
-    $('presetHint').textContent = S.type==='mm' ? 'Die klassischen Millimeterpapier-Farben stehen am Ende der Liste. Sie haben weniger Kontrast – bei Sehbeeinträchtigung die Linien kräftiger stellen oder ein kontrastreiches Schema wählen.' : '';
+    $('presetHint').textContent = S.type==='mm' ? 'Die klassischen Millimeterpapier-Farben stehen ganz unten. Sie haben weniger Kontrast – bei Sehbeeinträchtigung die Linien kräftiger stellen oder ein kontrastreiches Schema wählen.' : '';
     $('spacingBox').classList.toggle('hidden',!has('spacing'));
     $('dotStepBox').classList.toggle('hidden',!has('dotStep'));
     $('dotSizeBox').classList.toggle('hidden',!has('dotSize'));
@@ -1119,6 +1155,13 @@
     }
   };
   dlFile.onclick=()=>{ downloadBlob(filename(), pdfBlob()); done('PDF wird heruntergeladen.'); };
+
+  $('reset').addEventListener('click', ()=>{
+    if(!confirm('Alle Einstellungen der Vorlage zurücksetzen?')) return;
+    S = {...DEFAULTS}; prevCats = null; sync();
+    $('announce').textContent = 'Alles zurückgesetzt.';
+    if(UI.speak) speak('Alles zurückgesetzt.');
+  });
 
   applyUI();
   sync();
