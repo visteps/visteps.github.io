@@ -81,7 +81,8 @@ h2.vs-h{margin:0;font-size:1.8rem;font-weight:800;line-height:1.2}
 .vs-section{padding-top:3rem}
 .vs-steps{list-style:none;padding:0;margin:1.8rem 0 0;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:flex-start}
 .vs-steps li{flex:1 1 16rem;min-width:0;background:var(--vs-panel);border:2px solid var(--vs-line);border-radius:14px;padding:1.2rem 1.3rem 1.3rem}
-@media (min-width:860px){.vs-steps li:nth-child(2){margin-top:1.5rem}.vs-steps li:nth-child(3){margin-top:3rem}}
+/* Treppe aufwärts wie im Logo: gemeinsamer Boden, jede Stufe höher */
+@media (min-width:860px){.vs-steps{align-items:stretch}.vs-steps li:nth-child(1){margin-top:3rem}.vs-steps li:nth-child(2){margin-top:1.5rem}}
 .vs-steps h3{margin:0;font-size:1.2rem;font-weight:800}
 .vs-steps h3 .n{display:inline-block;min-width:1.6em;text-align:center;margin-right:.35em;border-radius:6px;background:var(--vs-coral);color:var(--vs-on-coral)}
 .vs-steps p{margin:.5rem 0 0;color:var(--vs-muted)}
