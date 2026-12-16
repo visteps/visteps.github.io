@@ -225,6 +225,9 @@
   .ghost{appearance:none;border:2px solid var(--ctl-line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;
     padding:.7rem 1.1rem;border-radius:12px;cursor:pointer;min-height:52px}
   .vs-foot{color:var(--ink)}
+  .colorrow .fl{font-weight:700}
+  .desc .codes{display:block;margin-top:.35rem;color:var(--muted);font-size:.92rem}
+  details .meters{margin-top:.6rem}
   .vs-foot .vs-muted{color:var(--muted)}
 </style>
 </head>
@@ -295,6 +298,23 @@
           <button type="button" class="step" data-for="dotSize" data-dir="1" aria-label="Punkte größer">+</button>
         </div>
       </div>
+      <div id="staffSpaceBox">
+        <div class="row"><label for="staffSpace">Abstand der Notenlinien</label><output id="staffSpaceOut" for="staffSpace"></output></div>
+        <div class="stepper">
+          <button type="button" class="step" data-for="staffSpace" data-dir="-1" aria-label="Notenlinien enger">−</button>
+          <input id="staffSpace" type="range" min="2" max="10" step="0.25" aria-describedby="staffSpaceHint">
+          <button type="button" class="step" data-for="staffSpace" data-dir="1" aria-label="Notenlinien weiter">+</button>
+        </div>
+        <p class="hint" id="staffSpaceHint">Zum Vergleich: übliches Notenheft ≈ 2 mm. Ein Notensystem aus 5 Linien ist viermal so hoch.</p>
+      </div>
+      <div id="staffGapBox">
+        <div class="row"><label for="staffGap">Abstand zwischen den Notensystemen</label><output id="staffGapOut" for="staffGap"></output></div>
+        <div class="stepper">
+          <button type="button" class="step" data-for="staffGap" data-dir="-1" aria-label="Systeme näher zusammen">−</button>
+          <input id="staffGap" type="range" min="6" max="40" step="1">
+          <button type="button" class="step" data-for="staffGap" data-dir="1" aria-label="Systeme weiter auseinander">+</button>
+        </div>
+      </div>
     </fieldset>
 
     <fieldset>
@@ -308,32 +328,45 @@
       <div class="colorrow">
         <label for="cBg">Hintergrund</label>
         <select id="cBg" data-key="bg"></select>
-        <div class="colorfine">
-          <input type="text" id="hBg" data-key="bg" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Farbcode Hintergrund" aria-describedby="hexHint">
-          <input type="color" id="pBg" data-key="bg" aria-label="Farbe frei wählen: Hintergrund">
-        </div>
       </div>
       <div class="colorrow">
         <label for="cFg">Linien</label>
         <select id="cFg" data-key="fg"></select>
-        <div class="colorfine">
-          <input type="text" id="hFg" data-key="fg" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Farbcode Linien" aria-describedby="hexHint">
-          <input type="color" id="pFg" data-key="fg" aria-label="Farbe frei wählen: Linien">
-        </div>
       </div>
       <div class="colorrow">
         <label for="cAc">Kräftige Linien und Rand</label>
         <select id="cAc" data-key="ac"></select>
+      </div>
+      <details>
+        <summary>Genaue Farbe per Farbcode</summary>
+        <p class="hint" id="hexHint">Farbcode mit 6 Zeichen eingeben, z. B. #FFE600, und mit der Eingabetaste bestätigen. Oder das Farbfeld daneben antippen.</p>
+        <div class="colorrow"><span class="fl">Hintergrund</span>
+        <div class="colorfine">
+          <input type="text" id="hBg" data-key="bg" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Farbcode Hintergrund" aria-describedby="hexHint">
+          <input type="color" id="pBg" data-key="bg" aria-label="Farbe frei wählen: Hintergrund">
+        </div>
+        </div>
+        <div class="colorrow"><span class="fl">Linien</span>
+        <div class="colorfine">
+          <input type="text" id="hFg" data-key="fg" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Farbcode Linien" aria-describedby="hexHint">
+          <input type="color" id="pFg" data-key="fg" aria-label="Farbe frei wählen: Linien">
+        </div>
+        </div>
+        <div class="colorrow"><span class="fl">Kräftige Linien und Rand</span>
         <div class="colorfine">
           <input type="text" id="hAc" data-key="ac" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Farbcode kräftige Linien und Rand" aria-describedby="hexHint">
           <input type="color" id="pAc" data-key="ac" aria-label="Farbe frei wählen: kräftige Linien und Rand">
         </div>
-      </div>
-      <p class="hint" id="hexHint">Farbcode mit 6 Zeichen eingeben, z. B. #FFE600, und mit der Eingabetaste bestätigen.</p>
-      <p class="err" id="hexErr" role="alert"></p>
+        </div>
+        <p class="err" id="hexErr" role="alert"></p>
+      </details>
       <details>
         <summary>Stiftfarbe ausprobieren</summary>
         <p class="hint">Nur für die Vorschau, die Stiftfarbe kommt nicht ins PDF. So siehst du vorher, ob sich deine Schrift gut von Linien und Hintergrund abhebt.</p>
+        <div class="meters">
+          <div class="meter"><small>Kontrast Schrift ↔ Hintergrund</small><b id="crPen"></b><span id="crPenTag"></span></div>
+          <div class="meter"><small>Schrift hebt sich von Linien ab?</small><b id="crPenLines"></b><span id="crPenLinesTag"></span></div>
+        </div>
       <div class="colorrow">
         <label for="cPen">Stiftfarbe</label>
         <select id="cPen" data-key="pen"></select>
@@ -443,12 +476,10 @@
       </div>
     </div>
 
-    <p class="desc"><b>Diese Vorlage</b><span id="descText"></span></p>
+    <p class="desc"><b>Diese Vorlage</b><span id="descText"></span><span class="codes" id="codesText"></span></p>
 
     <div class="meters">
       <div class="meter"><small>Kontrast Linien/Punkte ↔ Hintergrund</small><b id="crLines"></b><span id="crLinesTag"></span></div>
-      <div class="meter"><small>Kontrast Schrift ↔ Hintergrund</small><b id="crPen"></b><span id="crPenTag"></span></div>
-      <div class="meter"><small>Schrift hebt sich von Linien ab?</small><b id="crPenLines"></b><span id="crPenLinesTag"></span></div>
     </div>
     <p class="sr" id="announce" aria-live="polite"></p>
 
@@ -558,8 +589,8 @@
   ];
   const DEFAULTS = {type:'grid5', spacing:12, preset:'sw-weiss', bg:'#FFFFFF', fg:'#000000', ac:'#000000', pen:'#1F3FBF',
     width:0.4, accentEvery:2, accentWidth:0.9, format:'ipad11sp', mTop:15, mSide:8, frame:true,
-    dotStep:5, dotSize:0.8, marginSide:'none', marginW:20, bleed:false};
-  const STEP = {spacing:0.5, width:0.05, accentWidth:0.05, mTop:1, mSide:1, dotStep:0.5, dotSize:0.05, marginW:1};
+    dotStep:5, dotSize:0.8, marginSide:'none', marginW:20, bleed:false, staffSpace:4, staffGap:16};
+  const STEP = {spacing:0.5, width:0.05, accentWidth:0.05, mTop:1, mSide:1, dotStep:0.5, dotSize:0.05, marginW:1, staffSpace:0.25, staffGap:1};
 
   let S = {...DEFAULTS};
   try {
@@ -656,7 +687,18 @@
       text:()=>'Millimeterpapier: feine Linien jeden Millimeter, Linien alle 5 mm, kräftige Linien jeden Zentimeter',
       file:()=>'millimeter',
       widthLabel:'Linien alle 5 mm', widthHint:'Die feinen Millimeterlinien sind halb so stark, die Zentimeterlinien stellst du unter „Kräftige Linien“ ein.',
-      pen:g=>({y:g.area.y+10, size:6}) }
+      pen:g=>({y:g.area.y+10, size:6}) },
+    { id:'music', label:'Notenpapier', ctl:['staffSpace','staffGap','margin'], onSelect:()=>{},
+      build:(b)=>{
+        const sp=+S.staffSpace, gap=+S.staffGap, h=4*sp, lines=[], staffs=[];
+        for(let y=b.y0+Math.min(gap/2, 8); y+h<=b.y1+1e-9; y+=h+gap){
+          staffs.push(y);
+          for(let k=0;k<5;k++) lines.push({x1:b.x0,y1:y+k*sp,x2:b.x1,y2:y+k*sp,kind:'fg'});
+        }
+        return {area:{x:b.x0,y:b.y0,w:b.x1-b.x0,h:b.y1-b.y0}, step:sp, lines, dots:[], staffs};
+      },
+      text:()=>`Notenpapier, Linienabstand ${fmt(+S.staffSpace,2)} mm, Notensystem ${fmt(4*S.staffSpace,1)} mm hoch, ${fmt(+S.staffGap,0)} mm Abstand zwischen den Systemen`,
+      file:()=>'notenpapier-'+fmt(+S.staffSpace,2).replace(',','-')+'mm' }
   ];
   const PAPER = id => PAPERS.find(p=>p.id===id) || PAPERS[0];
   if(!PAPERS.some(p=>p.id===S.type)) S.type = DEFAULTS.type;
@@ -697,6 +739,15 @@
     const uniq = a => [...new Set(a.map(v=>Math.round(v*1000)/1000))].sort((p,q)=>p-q);
     const hor = uniq(g.lines.filter(l=>l.y1===l.y2 && l.kind!=='fine').map(l=>l.y1));
     const ver = uniq(g.lines.filter(l=>l.x1===l.x2 && l.kind!=='fine').map(l=>l.x1));
+    if(P.id==='music'){
+      if(!g.staffs || !g.staffs.length) return '';
+      const sp=g.step, top=g.staffs[0], rx=sp*0.62, ry=sp*0.45;
+      return [4,3.5,3,2.5].map((pos,i)=>{
+        const cx=g.area.x+sp*4+i*sp*4, cy=top+pos*sp;
+        return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(-20 ${cx} ${cy})" fill="${S.pen}"/>`+
+               `<line x1="${cx+rx*0.92}" y1="${cy-ry*0.3}" x2="${cx+rx*0.92}" y2="${cy-3.5*sp}" stroke="${S.pen}" stroke-width="${Math.max(0.25,sp*0.12)}"/>`;
+      }).join('');
+    }
     if(P.id==='lined'){
       const ys = hor.filter(y=>y>g.area.y+0.01); if(!ys.length) return '';
       const y = ys[Math.min(1, ys.length-1)] - S.width/2;
@@ -760,6 +811,7 @@
     $('pageFull').innerHTML = svg(g,[0,0,g.W,g.H], Math.round(fullW), true);
     $('pageDetail').innerHTML = svg(g,[Math.max(0,g.area.x-4), Math.max(0,g.area.y-4), 70, 55], Math.round(Math.min(avail*0.38, 240)), true);
     $('descText').textContent = describe();
+    $('codesText').textContent = `Farbcodes für die Akte: Hintergrund ${S.bg.toUpperCase()}, Linien ${S.fg.toUpperCase()}, kräftige Linien und Rand ${S.ac.toUpperCase()}`;
 
     const r1=contrast(S.fg,S.bg), r2=contrast(S.pen,S.bg), r3=contrast(S.pen,S.fg);
     C = {r1,r2,r3, c1:cat(r1,4.5,3), c2:cat(r2,7,4.5), c3:cat(r3,3,1.8)};
@@ -872,6 +924,8 @@
       case 'frame': return S.frame ? 'Rahmen an' : 'Rahmen aus';
       case 'dotStep': return `Punktabstand ${fmt(+S.dotStep,1)} mm`;
       case 'dotSize': return `Punkte ${fmt(S.dotSize)} mm`;
+      case 'staffSpace': return `Notenlinien ${fmt(+S.staffSpace,2)} mm Abstand`;
+      case 'staffGap': return `${fmt(+S.staffGap,0)} mm zwischen den Notensystemen`;
       case 'marginSide': return S.marginSide==='none' ? 'Kein Korrekturrand' : `Korrekturrand ${sideText(S.marginSide)}`;
       case 'marginW': return `Korrekturrand ${S.marginW} mm breit`;
       case 'bleed': return S.bleed ? 'Randlos an' : 'Randlos aus';
@@ -933,7 +987,7 @@
   radioKeys(typeEl);
 
   // Schieberegler
-  ['spacing','width','accentWidth','mTop','mSide','dotStep','dotSize','marginW'].forEach(id=>{
+  ['spacing','width','accentWidth','mTop','mSide','dotStep','dotSize','marginW','staffSpace','staffGap'].forEach(id=>{
     $(id).addEventListener('input', e=> set(id, Math.round(+e.target.value*100)/100));
   });
   document.querySelectorAll('.step').forEach(b=> b.addEventListener('click', ()=>{
@@ -1005,6 +1059,8 @@
     $('spacingBox').classList.toggle('hidden',!has('spacing'));
     $('dotStepBox').classList.toggle('hidden',!has('dotStep'));
     $('dotSizeBox').classList.toggle('hidden',!has('dotSize'));
+    $('staffSpaceBox').classList.toggle('hidden',!has('staffSpace'));
+    $('staffGapBox').classList.toggle('hidden',!has('staffGap'));
     $('accentBox').classList.toggle('hidden',!has('accent'));
     $('marginBox').classList.toggle('hidden',!has('margin'));
     $('marginWBox').classList.toggle('hidden', S.marginSide==='none');
@@ -1019,7 +1075,7 @@
     $('accentHint').textContent = ac>0 && P.accentHint ? P.accentHint(ac) : '';
     const mmText = (v,d) => fmt(v,d)+' mm', mmSpeak = (v,d) => fmt(v,d)+' Millimeter';
     const ranges = {spacing:[+S.spacing,1], width:[S.width,2], accentWidth:[S.accentWidth,2], mTop:[S.mTop,0], mSide:[S.mSide,0],
-      dotStep:[+S.dotStep,1], dotSize:[S.dotSize,2], marginW:[S.marginW,0]};
+      dotStep:[+S.dotStep,1], dotSize:[S.dotSize,2], marginW:[S.marginW,0], staffSpace:[+S.staffSpace,2], staffGap:[+S.staffGap,0]};
     for(const [id,[v,d]] of Object.entries(ranges)){
       $(id).value=v; $(id).setAttribute('aria-valuetext', mmSpeak(v,d)); $(id+'Out').textContent=mmText(v,d);
     }
