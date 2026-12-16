@@ -9,7 +9,7 @@ Freie Werkzeuge und Fortbildungen für Schüler*innen mit Sehbeeinträchtigung u
 | Werkzeug | Was es macht | Stand |
 |---|---|---|
 | [ViPages](https://visteps.github.io/vipages/) | Papiervorlagen für Goodnotes (kariert, liniert, gepunktet, Millimeterpapier, Notenpapier) in Farbe, Kontrast und Strichstärke anpassen und als PDF speichern | Version 0.9 – Testphase |
-| iPad-Bedienungshilfen Schritt für Schritt | Textgröße, Zoom, Lupe, Mauszeiger und Farbprofil einrichten – Diktierfunktion und Sprachausgabe testen | in Arbeit |
+| iPad-Bedienungshilfen Schritt für Schritt | Textgröße, Zoom, Lupe, Mauszeiger und Farbfilter einrichten – Diktierfunktion und Sprachausgabe testen | in Arbeit |
 
 ## Lizenzen
 
